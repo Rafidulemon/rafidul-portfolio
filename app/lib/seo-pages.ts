@@ -28,9 +28,9 @@ export const SEO_PAGES: { path: SeoPath; label: string; title: string; descripti
   {
     path: "/projects",
     label: "Projects",
-    title: "Projects",
+    title: "Software Engineering Projects",
     description:
-      "Production SaaS platforms, AI products, web and mobile apps built by Md. Rafidul Islam with Next.js, TypeScript, tRPC, Prisma and OpenAI.",
+      "Software engineering portfolio of Md. Rafidul Islam: AI products, SaaS platforms, web and mobile apps built with Next.js, TypeScript, React Native and OpenAI.",
   },
   {
     path: "/services",

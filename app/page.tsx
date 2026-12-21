@@ -36,7 +36,7 @@ export default async function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(profilePage("/", `${about.name} – Portfolio`)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(profilePage("/", `${about.name} – Software Engineer Portfolio`)) }}
       />
       <Hero about={about} stats={heroStats(about, skills, settings)} roles={settings.hero_roles} />
       <div id="work" className="scroll-mt-24">
