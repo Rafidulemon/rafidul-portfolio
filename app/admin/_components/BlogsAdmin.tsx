@@ -15,7 +15,7 @@ type Post = {
   published_at: string | null;
   updated_at: string;
 };
-type Legacy = { id: string; title: string; date: string; hidden: boolean };
+type Legacy = { id: string; slug: string; title: string; date: string; hidden: boolean };
 
 export default function BlogsAdmin() {
   const { push, view: toasts } = useToasts();
@@ -173,7 +173,7 @@ export default function BlogsAdmin() {
                 <p className="text-xs text-slate-500">{l.date}</p>
               </div>
               {!l.hidden && (
-                <a href={`/blogs/${l.id}`} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-700 hover:underline dark:text-cyan-300">
+                <a href={`/blogs/${l.slug}`} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-700 hover:underline dark:text-cyan-300">
                   View ↗
                 </a>
               )}

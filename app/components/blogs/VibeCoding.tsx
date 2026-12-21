@@ -295,9 +295,7 @@ const VibeCoding: React.FC = () => {
             SDK, environment variables, and GitHub Actions example), check out my
             detailed guide on{"  "}
             <a
-              href="https://rafidul-portfolio.vercel.app/blogs/17"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/blogs/openai-codex"
               className="text-blue-600 dark:text-blue-400 underline"
             >
               OpenAI Codex: The AI That Codes with You

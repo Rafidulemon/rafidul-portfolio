@@ -8,7 +8,7 @@ const NextJsBlogDescription = () => {
         It combines the best features of server-side rendering (SSR) and static site generation (SSG) to offer unparalleled performance, flexibility, and scalability.
         In this article, we will delve deeper into why Next.js is a game-changer and explore its key features in detail.
       </p>
-      <h3 className="text-xl font-semibold mt-6">Key Features of Next.js:</h3>
+      <h2 className="text-xl font-semibold mt-6">Key Features of Next.js:</h2>
       <ul className="list-disc pl-6 mt-2">
         <li>
           <strong>Server-side Rendering (SSR):</strong> One of the standout features of Next.js is its ability to render pages on the server before sending them to the client. 
@@ -41,7 +41,7 @@ const NextJsBlogDescription = () => {
           Moreover, Next.js supports middleware, enabling developers to add authentication, logging, and other functionalities to their API routes.
         </li>
       </ul>
-      <h3 className="text-xl font-semibold mt-6">Types of Routers in Next.js:</h3>
+      <h2 className="text-xl font-semibold mt-6">Types of Routers in Next.js:</h2>
       <table className="table-auto border-collapse border border-gray-300 w-full text-left mt-4">
         <thead>
           <tr className="bg-gray-100 dark:bg-[#111111]">

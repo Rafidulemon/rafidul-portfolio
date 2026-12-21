@@ -36,6 +36,7 @@
     "react-share": "^5.1.2",
     "react-type-animation": "^3.2.0",
     "remark-gfm": "^4.0.1",
+    "unpdf": "^3.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {

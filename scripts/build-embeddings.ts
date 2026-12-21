@@ -18,6 +18,7 @@ async function main() {
     info: DEFAULTS.info,
     blogs: blogs.map((b) => ({
       id: String(b.id),
+      slug: b.slug,
       kind: "legacy" as const,
       title: b.title,
       date: b.date,

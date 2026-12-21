@@ -9,6 +9,8 @@ export type ProjectInfo = {
   live_link?: string;
   stack: string[];
   featured?: boolean;
+  /** Shown instead of links when there's no public demo or code, e.g. "Private client work · demo on request". */
+  access_note?: string;
 };
 
 export type BlogInfo = {
@@ -30,7 +32,7 @@ export type SkillInfo = {
   details: string;
   years_of_experience: number;
   percentage: number;
-  group: "languages" | "frontend" | "backend" | "tools";
+  group: "languages" | "frontend" | "backend" | "mobile" | "ai" | "tools";
 };
 
 export type ServiceIconKey =
@@ -42,6 +44,10 @@ export type ServiceIconKey =
   | "api"
   | "ab"
   | "performance"
+  | "seo"
+  | "geo"
+  | "extension"
+  | "shopify"
   | "consulting";
 
 export type ServiceInfo = {
@@ -78,7 +84,8 @@ export type AboutInfo = {
   name: string;
   summary: string;
   skills_summary: string;
-  skill_bars: { label: string; level: number }[];
+  /** Legacy: no longer shown on the site. */
+  skill_bars?: { label: string; level: number }[];
   personal: {
     occupation: string;
     date_of_birth: string;
@@ -86,7 +93,15 @@ export type AboutInfo = {
     address: string;
   };
   education: { degree: string; institution: string; field: string; year: string }[];
-  experience: { role: string; company: string; url?: string; period: string; note?: string }[];
+  experience: {
+    role: string;
+    company: string;
+    url?: string;
+    period: string;
+    note?: string;
+    /** 2–3 results for the role, shown as bullets. */
+    highlights?: string[];
+  }[];
 };
 
 export type SiteInfo = {

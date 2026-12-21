@@ -1,9 +1,15 @@
 import { NextResponse } from "next/server";
 import { getContent } from "../../lib/content/store";
 import { getPublicBlogs } from "../../lib/blog/store";
+import { HIRE_MARKER, detectHiringIntent } from "../../lib/hiring";
 
 export async function POST(req: Request) {
   const { message } = await req.json();
+  // Offline fallback still points people who want to hire me to the interview.
+  const withHireCard = (reply: string) =>
+    detectHiringIntent(String(message ?? "")) && !reply.includes(HIRE_MARKER)
+      ? `${reply}\n\nWant to work together? Interview me: ask your own questions, then send me the transcript and I'll reply within 24 hours.\n\n${HIRE_MARKER}`
+      : reply;
   // Offline keyword fallback: same live content as the AI, just matched by keywords.
   const [info, projects, skills, services, blogs] = await Promise.all([
     getContent("info"),
@@ -156,6 +162,7 @@ export async function POST(req: Request) {
           const links = [
             project.live_link ? `Live: ${project.live_link}` : "",
             project.github_link ? `GitHub: ${project.github_link}` : "",
+            !project.live_link && !project.github_link && project.access_note ? project.access_note : "",
           ]
             .filter(Boolean)
             .join(" | ");
@@ -221,9 +228,9 @@ export async function POST(req: Request) {
     const reply =
       match?.answer ||
       "I'm Rafidul Islam. Ask me about my projects, blogs, skills, or the services I offer and I'll share more details.";
-    return NextResponse.json({ reply });
+    return NextResponse.json({ reply: withHireCard(reply) });
   }
 
   const reply = sections.join("\n\n");
-  return NextResponse.json({ reply });
+  return NextResponse.json({ reply: withHireCard(reply) });
 }

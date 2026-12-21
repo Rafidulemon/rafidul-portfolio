@@ -143,12 +143,12 @@ export default function ContactForm() {
             <svg viewBox="0 0 52 52" className="h-20 w-20" aria-hidden>
               <motion.circle
                 cx="26" cy="26" r="24" fill="none" strokeWidth="3"
-                className="stroke-emerald-500"
+                className="stroke-teal-500"
                 initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }}
               />
               <motion.path
                 d="M15 27l8 8 14-16" fill="none" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
-                className="stroke-emerald-500"
+                className="stroke-teal-500"
                 initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.5 }}
               />
             </svg>

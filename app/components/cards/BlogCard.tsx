@@ -2,7 +2,7 @@ import Link from "next/link";
 import SmartImage from "../display/SmartImage";
 
 interface BlogCardProps {
-  id: string;
+  slug: string;
   image: string;
   title: string;
   date: string;
@@ -10,7 +10,7 @@ interface BlogCardProps {
   tags?: string[];
 }
 
-const BlogCard = ({ id, image, title, date, description_summary, tags = [] }: BlogCardProps) => {
+const BlogCard = ({ slug, image, title, date, description_summary, tags = [] }: BlogCardProps) => {
   return (
     <div className="rounded-2xl bg-white dark:bg-[#111111] shadow-md shadow-cyan-900 flex flex-col h-full">
       <div className="w-full md:h-auto rounded-t-xl mb-2 overflow-hidden">
@@ -46,15 +46,15 @@ const BlogCard = ({ id, image, title, date, description_summary, tags = [] }: Bl
       </h2>
 
       {/* Description Section */}
-      <p className="px-2 md:px-4 text-gray-600 text-gray-700 dark:text-white text-justify flex-grow">
+      <p className="px-2 md:px-4 text-gray-700 dark:text-gray-300 text-left flex-grow">
         {description_summary}
       </p>
 
       {/* Bottom Section with Date and Read More */}
       <div className="px-2 md:px-4 pb-2 mt-2 md:pb-4 flex justify-between items-center">
         <span className="text-sm text-gray-400">{date}</span>
-        <Link href={`/blogs/${id}`}>
-          <button className="dark:text-primary text-primary_dark hover:underline">Read More</button>
+        <Link href={`/blogs/${slug}`} className="dark:text-primary text-primary_dark hover:underline">
+          Read more<span className="sr-only">: {title}</span>
         </Link>
       </div>
     </div>

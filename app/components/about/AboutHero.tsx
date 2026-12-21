@@ -45,11 +45,11 @@ export default function AboutHero({
       >
         <motion.span
           variants={item}
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300"
+          className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-700 dark:text-cyan-300"
         >
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-500" />
           </span>
           {contact.availability || "Open to new opportunities"}
         </motion.span>
@@ -57,10 +57,10 @@ export default function AboutHero({
         <motion.h1
           id="about-heading"
           variants={item}
-          className="mt-5 font-poppins text-4xl font-bold leading-tight text-gray-900 dark:text-white md:text-5xl lg:text-6xl"
+          className="mt-5 font-poppins text-[clamp(2.25rem,4vw+1rem,3.75rem)] font-bold leading-tight text-gray-900 dark:text-white"
         >
           <span className="text-gray-500 dark:text-gray-400">Hi, I&apos;m </span>
-          <span className="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
             {first}
           </span>
           {rest && <span> {rest}</span>}
@@ -72,7 +72,7 @@ export default function AboutHero({
 
         <motion.p
           variants={item}
-          className="mt-4 max-w-2xl text-base leading-relaxed text-gray-700 dark:text-gray-300 md:text-lg"
+          className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-gray-700 dark:text-gray-300 md:text-lg"
         >
           {about.summary}
         </motion.p>
@@ -119,7 +119,7 @@ export default function AboutHero({
             aria-hidden
             animate={reduce ? undefined : { rotate: 360 }}
             transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
-            className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,#06b6d4,#34d399,#6366f1,#06b6d4)] opacity-80 blur-[2px]"
+            className="absolute -inset-2 rounded-full bg-[conic-gradient(from_0deg,#06b6d4,#14b8a6,#0e7490,#06b6d4)] opacity-80 blur-[2px]"
           />
           <div className="absolute -inset-6 rounded-full bg-cyan-500/20 blur-3xl" aria-hidden />
           <div className="relative h-[240px] w-[240px] overflow-hidden rounded-full border-4 border-white/80 bg-slate-900 dark:border-slate-900 md:h-[280px] md:w-[280px]">

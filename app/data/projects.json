@@ -5,9 +5,19 @@
     "category": "personal",
     "src": "portfolio/images/projects/alizaAi.jpg",
     "project_title": "Virtual Assistant",
-    "project_details": "AI-based assistant that helps with daily tasks.",
+    "project_details": "Voice-driven personal assistant in Python that answers questions with OpenAI, handles everyday tasks and uses speech recognition, text-to-speech and computer vision.",
     "github_link": "https://github.com/Rafidulemon/myVirtualAssistant",
-    "stack": ["Python", "OpenAi", "TensorFlow", "NLTK", "SpeechRecognition", "PyAudio", "gTTS", "OpenCV", "Web Scraping"]
+    "stack": [
+      "Python",
+      "OpenAI",
+      "TensorFlow",
+      "NLTK",
+      "SpeechRecognition",
+      "PyAudio",
+      "gTTS",
+      "OpenCV",
+      "Web Scraping"
+    ]
   },
   {
     "id": 2,
@@ -15,21 +25,36 @@
     "category": "personal",
     "src": "portfolio/images/projects/portfolio-web.png",
     "project_title": "Portfolio Website",
-    "project_details": "Personal portfolio website showcasing my work.",
+    "project_details": "This site: a server-rendered Next.js portfolio with an AI assistant that answers from my real work, an AI job-match tool and an admin panel backed by Postgres.",
     "github_link": "https://github.com/Rafidulemon/rafidul-portfolio",
-    "live_link": "https://rafidul-portfolio.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"]
+    "live_link": "https://rafidulemon.vercel.app/",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion"
+    ]
   },
   {
     "id": 3,
     "type": "web",
     "category": "personal",
     "src": "portfolio/images/projects/hr-mgt.jpg",
-    "project_title": "HR Management App",
-    "project_details": "Tool for managing employee data and workflow.",
+    "project_title": "HR Management Web App",
+    "project_details": "Web app for managing employee data and workflows, with a React front end and a FastAPI and MySQL backend.",
     "github_link": "https://github.com/Rafidulemon/hr_mgt",
     "live_link": "https://hr-mgt.netlify.app/",
-    "stack": ["React", "Node.js", "TypeScript", "Tailwind CSS", "Fast API", "MySQL", "Pydantic", "SQLAlchemy"]
+    "stack": [
+      "React",
+      "Node.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Fast API",
+      "MySQL",
+      "Pydantic",
+      "SQLAlchemy"
+    ]
   },
   {
     "id": 4,
@@ -37,42 +62,61 @@
     "category": "personal",
     "src": "portfolio/images/projects/ecom-website.png",
     "project_title": "E-Commerce Website",
-    "project_details": "Full-featured e-commerce website for a clothing brand named Alphee.",
+    "project_details": "Full-featured e-commerce store for the clothing brand Alphee, with Stripe checkout.",
     "github_link": "https://github.com/Rafidulemon/alphee",
     "live_link": "https://alphee.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "Stripe" ]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Stripe"
+    ]
   },
   {
     "id": 5,
     "type": "web",
     "category": "personal",
     "src": "portfolio/images/projects/hospital.jpg",
-    "project_title": "Demo hospital Website",
-    "project_details": "Full-featured hospital website.",
+    "project_title": "Demo Hospital Website",
+    "project_details": "Full-featured, multilingual hospital website built with Next.js.",
     "github_link": "https://github.com/Rafidulemon/demo_hospital",
     "live_link": "https://demo-hospital-theta.vercel.app/en",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS" ]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ]
   },
   {
     "id": 6,
     "type": "web",
     "category": "personal",
     "src": "portfolio/images/projects/career.jpg",
-    "project_title": "Company Website",
-    "project_details": "Full-featured company website for a HR agency named Carriastic.",
-    "github_link": "https://github.com/Rafidulemon/carriastic",
+    "project_title": "Carriastic Company Website",
+    "project_details": "Company website for Carriastic, an HR agency I founded.",
     "live_link": "https://carriasticapp.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS" ]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ]
   },
   {
     "id": 7,
     "type": "mobile",
     "category": "personal",
     "src": "portfolio/images/projects/hr-mgt.jpg",
-    "project_title": "HR Management App",
-    "project_details": "Tool for managing employee data and workflow.",
+    "project_title": "HR Management Android App",
+    "project_details": "Native Android app in Java for managing employee data and workflows, backed by Firebase.",
     "github_link": "https://github.com/Rafidulemon/Nexkraft-Mobile-App",
-    "stack": ["Java", "Android Studio", "Firebase" ]
+    "stack": [
+      "Java",
+      "Android Studio",
+      "Firebase"
+    ]
   },
   {
     "id": 8,
@@ -82,7 +126,14 @@
     "project_title": "MoeGuide",
     "project_details": "A comprehensive guide application featuring detailed itineraries, activities, and location-based recommendations.",
     "live_link": "https://moeguide-app.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "tRPC", "Prisma" ]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "tRPC",
+      "Prisma"
+    ]
   },
   {
     "id": 9,
@@ -91,8 +142,17 @@
     "src": "portfolio/images/projects/suiri.png",
     "project_title": "Suirikyou",
     "project_details": "A platform for online assessments with instant results, certificates, and scholarship workflows.",
-    "live_link": "https://suirikyou.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "tRPC", "Prisma", "Stripe", "Micro CMS"]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "tRPC",
+      "Prisma",
+      "Stripe",
+      "Micro CMS"
+    ],
+    "access_note": "Private client work · demo on request"
   },
   {
     "id": 10,
@@ -101,9 +161,19 @@
     "category": "professional",
     "src": "portfolio/images/projects/rag.png",
     "project_title": "Raggie",
-    "project_details": "An inhouse gpt platform for ai chatting",
-    "live_link": "https://raggie-swart.vercel.app/",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "OpenAI", "Pinecone", "tRPC", "Prisma", "LangChain"]
+    "project_details": "An in-house GPT platform that lets a team chat with AI over its own documents, using retrieval-augmented generation (RAG) with LangChain, OpenAI and a Pinecone vector index.",
+    "live_link": "https://knowledgelinks.ai/lp1/",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "OpenAI",
+      "Pinecone",
+      "tRPC",
+      "Prisma",
+      "LangChain"
+    ]
   },
   {
     "id": 11,
@@ -112,8 +182,14 @@
     "src": "portfolio/images/projects/benrimono.png",
     "project_title": "Benrimono",
     "project_details": "A platform for rider and driver management with live location tracking, in-app calling, and granular trip history.",
-    "live_link": "https://benrimono-api-next.vercel.app",
-    "stack": ["React Native", "TypeScript", "Expo", "Firebase", "Socket.io"]
+    "stack": [
+      "React Native",
+      "TypeScript",
+      "Expo",
+      "Firebase",
+      "Socket.io"
+    ],
+    "access_note": "Private client work · demo on request"
   },
   {
     "id": 12,
@@ -121,10 +197,18 @@
     "category": "personal",
     "src": "portfolio/images/projects/carelytic.png",
     "project_title": "Carelytic",
-    "project_details": "A platform for patient to analysis his medical report with the help of AI.",
+    "project_details": "Helps patients understand their medical reports with AI-generated explanations of the results.",
     "live_link": "https://carelytic-pucq.vercel.app/",
     "github_link": "https://github.com/Rafidulemon/carelytic",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "tRPC", "Prisma", "OpenAI" ]
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "tRPC",
+      "Prisma",
+      "OpenAI"
+    ]
   },
   {
     "id": 13,
@@ -132,8 +216,16 @@
     "category": "personal",
     "src": "portfolio/images/projects/cv.png",
     "project_title": "CV Sorting AI",
-    "project_details": "A platform for sorting and ordering CV based on Job Description.",
-    "github_link": "https://github.com/Rafidulemon/cv-sorting-ai",
-    "stack": ["Next.js", "React", "TypeScript", "Tailwind CSS", "tRPC", "Prisma", "OpenAI" ]
+    "project_details": "Ranks and sorts CVs against a job description with AI, so recruiters can shortlist faster.",
+    "stack": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "tRPC",
+      "Prisma",
+      "OpenAI"
+    ],
+    "access_note": "Code is private · demo on request"
   }
 ]

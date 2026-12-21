@@ -78,7 +78,7 @@ function Logo({ contact, onClick }: { contact: ContactInfo; onClick?: () => void
       <span className="relative h-10 w-10 shrink-0 md:h-11 md:w-11">
         <span
           aria-hidden
-          className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400 opacity-80 blur-[1px] transition-all duration-500 group-hover:-inset-1 group-hover:opacity-100"
+          className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-teal-400 opacity-80 blur-[1px] transition-all duration-500 group-hover:-inset-1 group-hover:opacity-100"
         />
         <span className="relative block h-full w-full overflow-hidden rounded-full border-2 border-white bg-slate-900 dark:border-slate-900">
           <SmartImage src="portfolio/images/hero-image.png" alt="" width={88} height={88} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
@@ -140,7 +140,7 @@ export default function Header({ contact }: { contact: ContactInfo }) {
         <div
           className={`mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-2xl px-4 transition-all duration-300 md:px-5 ${
             scrolled
-              ? "border border-black/10 bg-white/75 py-1.5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0b1222]/75 dark:shadow-black/30"
+              ? "border border-black/10 bg-white/75 py-1.5 shadow-lg shadow-black/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#05070c]/80 dark:shadow-black/40"
               : "border border-transparent bg-transparent py-3"
           }`}
         >
@@ -218,7 +218,7 @@ export default function Header({ contact }: { contact: ContactInfo }) {
       <motion.div
         aria-hidden
         style={{ scaleX: reduce ? scrollYProgress : progress }}
-        className="h-[2px] origin-left bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400"
+        className="h-[2px] origin-left bg-gradient-to-r from-cyan-500 to-teal-400"
       />
 
       {/* Mobile drawer */}

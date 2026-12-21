@@ -1,19 +1,5 @@
 [
   {
-    "id": 1,
-    "iconKey": "web",
-    "featured": true,
-    "service_title": "Web Development",
-    "tagline": "Fast, accessible, SEO-ready websites and web apps built with Next.js.",
-    "highlights": [
-      "App Router, SSR/SSG and pixel-perfect responsive UI",
-      "Type-safe end to end with TypeScript, Zod and tRPC",
-      "Deployed on Vercel with performance and security best practices"
-    ],
-    "tech": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    "service_details": "I specialize in building modern, scalable, and high-performance web applications using cutting-edge technologies. My expertise includes frameworks and tools such as Next.js, React.js, TypeScript, Tailwind CSS, tRPC, Prisma, RESTful APIs, JWT, and Zod. I focus on creating responsive, user-friendly interfaces and efficient backend architectures. By combining best practices in performance optimization, accessibility, and security, I deliver web solutions tailored to meet your business goals while ensuring a seamless user experience."
-  },
-  {
     "id": 4,
     "iconKey": "ai",
     "featured": true,
@@ -24,8 +10,52 @@
       "Streaming chat UIs with voice input and rich answers",
       "AI document analysis and ranking workflows"
     ],
-    "tech": ["OpenAI", "LangChain", "Pinecone", "RAG"],
+    "tech": [
+      "OpenAI",
+      "LangChain",
+      "Pinecone",
+      "RAG"
+    ],
     "service_details": "I add practical AI to products people already use. That includes retrieval-augmented chat assistants grounded in your own content, streaming chat interfaces with voice input, and workflows such as CV ranking against a job description or medical-report analysis. I have shipped AI chat systems in production SaaS platforms using OpenAI, LangChain and Pinecone, and I care about the unglamorous parts too: rate limiting, prompt-injection safeguards, fallbacks between model providers, and keeping latency low."
+  },
+  {
+    "id": 1,
+    "iconKey": "web",
+    "featured": true,
+    "service_title": "Web Development",
+    "tagline": "Fast, accessible, SEO-ready websites and web apps built with Next.js.",
+    "highlights": [
+      "App Router, SSR/SSG and pixel-perfect responsive UI",
+      "Type-safe end to end with TypeScript, Zod and tRPC",
+      "Deployed on Vercel with performance and security best practices"
+    ],
+    "tech": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "service_details": "I specialize in building modern, scalable, and high-performance web applications using cutting-edge technologies. My expertise includes frameworks and tools such as Next.js, React.js, TypeScript, Tailwind CSS, tRPC, Prisma, RESTful APIs, JWT, and Zod. I focus on creating responsive, user-friendly interfaces and efficient backend architectures. By combining best practices in performance optimization, accessibility, and security, I deliver web solutions tailored to meet your business goals while ensuring a seamless user experience."
+  },
+  {
+    "id": 12,
+    "iconKey": "shopify",
+    "featured": true,
+    "service_title": "Shopify Theme Development",
+    "tagline": "Fast, custom Shopify storefronts your team can edit without touching code.",
+    "highlights": [
+      "Custom Online Store 2.0 themes with reusable sections and blocks",
+      "Theme customisation, app integrations and metafield-driven content",
+      "Speed, Core Web Vitals and conversion improvements for existing stores"
+    ],
+    "tech": [
+      "Shopify",
+      "Liquid",
+      "Online Store 2.0",
+      "JavaScript",
+      "Tailwind CSS"
+    ],
+    "service_details": "I build and customise Shopify themes with Liquid and Online Store 2.0: reusable sections and blocks your team can rearrange in the theme editor, product content driven by metafields and metaobjects, and clean integrations with the apps you rely on. I can start from Dawn or your current theme, keep it fast (lean JavaScript, lazy-loaded media, good Core Web Vitals) and accessible, and set up a workflow with Shopify CLI and GitHub so changes are reviewed before they go live. For existing stores I also improve page speed, product and collection pages, and conversion, backed by A/B tests."
   },
   {
     "id": 5,
@@ -38,7 +68,12 @@
       "Subscription billing and admin dashboards",
       "Multi-tenant architecture with Slack, LINE and Chatwork integrations"
     ],
-    "tech": ["Next.js", "tRPC", "Prisma", "NextAuth"],
+    "tech": [
+      "Next.js",
+      "tRPC",
+      "Prisma",
+      "NextAuth"
+    ],
     "service_details": "I build complete products rather than isolated pages: authentication, roles and permissions, multi-tenant data models, subscription billing, dashboards and third-party integrations. My production experience covers SaaS platforms such as MoeGuide, Suirikyou and Raggie, built with the Next.js App Router, tRPC, Prisma and NextAuth. I design the schema, the API and the UI together so the product stays maintainable as it grows."
   },
   {
@@ -52,8 +87,33 @@
       "Live location and real-time sync with Firebase and Socket.io",
       "REST and GraphQL backend integration"
     ],
-    "tech": ["React Native", "Expo", "Android", "Firebase"],
+    "tech": [
+      "React Native",
+      "Expo",
+      "Android",
+      "Firebase"
+    ],
     "service_details": "I design and develop high-performance mobile applications for Android and iOS platforms, leveraging Native Android and React Native. My expertise allows me to create both platform-specific and cross-platform apps that deliver seamless user experiences. From integrating backend services using REST APIs and GraphQL to ensuring high scalability and efficiency, I craft mobile solutions that meet app store requirements while aligning with your business objectives."
+  },
+  {
+    "id": 10,
+    "iconKey": "extension",
+    "featured": true,
+    "service_title": "Chrome Extension Development",
+    "tagline": "Browser extensions that put your product inside the tools people already use.",
+    "highlights": [
+      "Manifest V3 extensions for Chrome, Edge, Brave and other Chromium browsers",
+      "Popups, side panels and content scripts built with React and TypeScript",
+      "AI helpers, sync with your backend and Chrome Web Store publishing"
+    ],
+    "tech": [
+      "TypeScript",
+      "React",
+      "Manifest V3",
+      "Chrome APIs",
+      "Vite"
+    ],
+    "service_details": "I build Chrome extensions on Manifest V3: popups, side panels, content scripts that work inside other websites, context menus and background service workers. An extension can talk to your own API with secure sign-in, keep settings in sync, and add AI features such as summarising, rewriting or extracting data from the page a user is on. I also take care of the parts that trip teams up: asking only for the permissions you need, the store listing and review process, and updates that don't break existing users. The same code runs in Edge, Brave and other Chromium browsers."
   },
   {
     "id": 6,
@@ -66,8 +126,54 @@
       "PostgreSQL and MySQL schema design with Prisma migrations",
       "Third-party integrations and clear API documentation"
     ],
-    "tech": ["Node.js", "tRPC", "Prisma", "PostgreSQL"],
+    "tech": [
+      "Node.js",
+      "tRPC",
+      "Prisma",
+      "PostgreSQL"
+    ],
     "service_details": "I design and build backends that are easy to consume and easy to change: typed API layers with tRPC or REST, validated inputs with Zod, relational schemas in PostgreSQL or MySQL managed through Prisma, authentication, and integrations with services like Slack, LINE, Chatwork and payment providers. I document endpoints so other developers can work with them without guessing."
+  },
+  {
+    "id": 8,
+    "iconKey": "seo",
+    "featured": true,
+    "service_title": "SEO & Core Web Vitals",
+    "tagline": "Technical SEO and fast pages, so the right people find you on Google.",
+    "highlights": [
+      "Technical SEO audits: crawling, indexing, canonicals, sitemaps and redirects",
+      "Structured data, metadata and rich link previews",
+      "Core Web Vitals and page-speed fixes shipped to your codebase",
+      "Search Console setup, search-focused pages and safe site migrations"
+    ],
+    "tech": [
+      "Next.js",
+      "Search Console",
+      "Schema.org",
+      "Lighthouse",
+      "Core Web Vitals"
+    ],
+    "service_details": "I handle SEO from the code up. It starts with a technical audit: what Google can crawl and index, wrong or duplicate canonical URLs, redirects, sitemaps, robots rules and rendering problems on JavaScript-heavy sites. Then I fix them in your codebase, add the structured data and metadata that make pages eligible for rich results and good link previews, and improve Core Web Vitals (loading speed, layout shift and responsiveness). I also set up Google Search Console, plan pages around what people actually search for, and protect your rankings through redesigns and domain moves. You get shipped fixes, not just a report."
+  },
+  {
+    "id": 11,
+    "iconKey": "geo",
+    "featured": true,
+    "service_title": "GEO: Visibility in AI Answers",
+    "tagline": "Generative Engine Optimization, so ChatGPT, Perplexity and Google's AI Overviews can find and cite you.",
+    "highlights": [
+      "Key content in the server HTML, where AI crawlers can read it",
+      "Schema.org structured data that ties your brand, people and products together",
+      "Clear, quotable answers to the questions your customers ask",
+      "llms.txt, AI-crawler rules and tracking of how assistants describe you"
+    ],
+    "tech": [
+      "Schema.org",
+      "Next.js",
+      "llms.txt",
+      "Search Console"
+    ],
+    "service_details": "Generative Engine Optimization (GEO) helps AI assistants find, understand and cite your website. Most AI crawlers don't run JavaScript, so I first make sure your important content is in the server-rendered HTML. Then I add schema.org structured data that connects your brand, people and products, shape pages around the real questions customers ask so assistants have clear answers to quote, and set up llms.txt and crawler rules deliberately rather than by accident. I also check how ChatGPT, Perplexity, Gemini and Google's AI Overviews describe you today and track it over time. Nobody can guarantee a citation, but these are the changes that make one likely."
   },
   {
     "id": 3,
@@ -80,7 +186,11 @@
       "Consistent design systems and components",
       "Accessible, on-brand designs handed off ready to build"
     ],
-    "tech": ["Figma", "Adobe XD", "Tailwind CSS"],
+    "tech": [
+      "Figma",
+      "Adobe XD",
+      "Tailwind CSS"
+    ],
     "service_details": "I craft intuitive and visually stunning UI/UX designs that elevate the user experience. With tools like Figma and Adobe XD, I create wireframes, prototypes, and interactive designs that bring ideas to life. My focus is on creating designs that are both aesthetically pleasing and functional, ensuring usability, accessibility, and engagement while aligning with your brand’s identity."
   },
   {
@@ -94,22 +204,13 @@
       "Cross-browser scripts with minimal performance impact",
       "Experiment analysis with product, design and QA teams"
     ],
-    "tech": ["JavaScript (ES6+)", "HTML5", "CSS3", "Browser APIs"],
-    "service_details": "In my current role I build A/B testing solutions for global e-commerce and enterprise clients. I implement client-side experiments, UI/UX enhancements and personalization on live sites, make sure they work across browsers without slowing pages down, and work with product managers, designers and QA to read the results and ship what actually improves conversion."
-  },
-  {
-    "id": 8,
-    "iconKey": "performance",
-    "featured": false,
-    "service_title": "Performance & SEO Optimization",
-    "tagline": "Faster, more accessible sites that rank and convert better.",
-    "highlights": [
-      "Core Web Vitals audits and fixes",
-      "Metadata, structured data, sitemaps and social previews",
-      "Accessibility and responsive polish"
+    "tech": [
+      "JavaScript (ES6+)",
+      "HTML5",
+      "CSS3",
+      "Browser APIs"
     ],
-    "tech": ["Next.js", "Lighthouse", "SEO", "Accessibility"],
-    "service_details": "I audit and improve existing sites: loading speed and Core Web Vitals, image and bundle optimization, rendering strategy in Next.js, technical SEO (metadata, canonical URLs, structured data, sitemaps, Open Graph) and accessibility. You get concrete fixes shipped to your codebase, not just a report."
+    "service_details": "In my current role I build A/B testing solutions for global e-commerce and enterprise clients. I implement client-side experiments, UI/UX enhancements and personalization on live sites, make sure they work across browsers without slowing pages down, and work with product managers, designers and QA to read the results and ship what actually improves conversion."
   },
   {
     "id": 9,
@@ -122,7 +223,12 @@
       "Architecture and tech-stack recommendations",
       "Code review and smooth hand-off to your team"
     ],
-    "tech": ["Architecture", "Requirements", "Code review", "Roadmaps"],
+    "tech": [
+      "Architecture",
+      "Requirements",
+      "Code review",
+      "Roadmaps"
+    ],
     "service_details": "Before writing code it helps to agree on what to build. With a background that includes business analysis, I translate business requirements into scoped, prioritized development plans, recommend an architecture and stack that fit your budget and team, and review code or hand projects off cleanly so your team can carry them forward."
   }
 ]

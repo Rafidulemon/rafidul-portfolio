@@ -7,6 +7,7 @@ import type { BlogPost } from "@/types/content";
 
 export type PublicBlog = {
   id: string; // legacy: "1".."20"; admin-written: the slug
+  slug: string; // the public URL is /blogs/<slug>
   kind: "legacy" | "db";
   title: string;
   date: string; // display, e.g. "25 January, 2025"
@@ -40,8 +41,11 @@ const rowToPost = (r: Record<string, unknown>): BlogPost => ({
   updated_at: new Date(r.updated_at as string).toISOString(),
 });
 
-const legacyToPublic = (b: (typeof legacyBlogs)[number]): PublicBlog => ({
+type LegacyBlog = (typeof legacyBlogs)[number];
+
+const legacyToPublic = (b: LegacyBlog): PublicBlog => ({
   id: String(b.id),
+  slug: b.slug,
   kind: "legacy",
   title: b.title,
   date: b.date,
@@ -56,6 +60,7 @@ const postToPublic = (p: BlogPost): PublicBlog => {
   const d = new Date(p.published_at ?? p.created_at);
   return {
     id: p.slug,
+    slug: p.slug,
     kind: "db",
     title: p.title,
     date: displayDate(d),
@@ -68,6 +73,12 @@ const postToPublic = (p: BlogPost): PublicBlog => {
 };
 
 export const isLegacyId = (id: string) => /^\d+$/.test(id);
+
+/** Hand-coded posts, found by their readable slug or (for old links) their numeric id. */
+export const legacyBySlug = (slug: string): LegacyBlog | undefined =>
+  legacyBlogs.find((b) => b.slug === slug);
+export const legacyById = (id: string): LegacyBlog | undefined =>
+  legacyBlogs.find((b) => b.id === id);
 
 async function buildPublicBlogs(fresh = false): Promise<PublicBlog[]> {
   const meta = fresh ? (await getContentForAdmin("blog_meta")).data : await getContent("blog_meta");
@@ -155,6 +166,9 @@ export async function savePost(id: number | null, input: unknown): Promise<SaveR
   const p = parsed.data;
   await ensureSchema();
 
+  if (legacyBySlug(p.slug)) {
+    return { ok: false, status: 409, error: "That slug is already used by one of the original posts" };
+  }
   const taken = await sql`select id from blog_posts where slug = ${p.slug} and id <> ${id ?? -1}`;
   if (taken.length) return { ok: false, status: 409, error: "That slug is already used by another post" };
 

@@ -1,83 +1,93 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Fira_Code, M_PLUS_1p, Poppins } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
-import Script from "next/script";
 import SiteChrome from "./components/layout/SiteChrome";
 import { getContent } from "./lib/content/store";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "./lib/site";
+import { jsonLd, siteGraph } from "./lib/schema";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://rafidul-portfolio.vercel.app";
+// Self-hosted by next/font: no request to Google at runtime and no layout shift.
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+const mplus = M_PLUS_1p({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-mplus",
+  display: "swap",
+});
+const firaCode = Fira_Code({
+  subsets: ["latin"],
+  variable: "--font-fira-code",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "Md. Rafidul Islam – Software Engineer Portfolio",
-  description:
-    "The official portfolio of Md. Rafidul Islam, a Software Engineer specializing in Next.js, React, and modern web development.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "Md. Rafidul Islam",
-    "Md Rafidul Islam portfolio",
-    "Software Engineer Bangladesh",
-    "Next.js Developer",
-    "React Developer",
+    "Rafid",
+    "Full-stack engineer Bangladesh",
+    "Next.js developer",
+    "React Native developer",
+    "AI engineer",
+    "RAG",
   ],
-  icons: {
-    icon: "/images/icon.png",
-  },
-  authors: [{ name: "Md. Rafidul Islam" }],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  // Share images come from app/opengraph-image.tsx (and per-post ones under /blogs).
   openGraph: {
     type: "website",
-    url: siteUrl,
-    title: "Md. Rafidul Islam – Software Engineer Portfolio",
-    description:
-      "Explore the projects and skills of Md. Rafidul Islam, a Next.js and React developer from Bangladesh.",
-    images: [
-      {
-        url: "/images/icon.png",
-        width: 1200,
-        height: 630,
-        alt: "Md. Rafidul Islam Portfolio",
-      },
-    ],
+    siteName: SITE_NAME,
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: "/",
+    types: { "application/rss+xml": [{ url: "/blogs/rss.xml", title: `${SITE_NAME} – Blog` }] },
   },
+  verification: { google: "5wiKa8lQKL-XM3zooTfAV2af_gLy8uoYkPWNczGPb9s" },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eaf9ff" },
+    { media: "(prefers-color-scheme: dark)", color: "#020203" },
+  ],
+};
 
 export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const contact = await getContent("contact");
+  const [contact, about] = await Promise.all([getContent("contact"), getContent("about")]);
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <meta
-          name="google-site-verification"
-          content="5wiKa8lQKL-XM3zooTfAV2af_gLy8uoYkPWNczGPb9s"
-        />
-        <Script
-          id="person-schema"
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${poppins.variable} ${mplus.variable} ${firaCode.variable}`}
+    >
+      <body className="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#eaf9ff] via-[#fefefe] to-[#d4f3ff] font-sans text-black antialiased dark:from-[#020203] dark:via-[#04060b] dark:to-[#010102] dark:text-white">
+        {/* In the server HTML so crawlers that don't run JavaScript still read it. */}
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Md. Rafidul Islam",
-              jobTitle: "Software Engineer",
-              url: "https://rafidul-portfolio.vercel.app",
-              sameAs: [
-                "https://github.com/rafidulemon",
-                "https://www.linkedin.com/in/md-rafidul-islam-8b013118b/",
-              ],
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph(contact, about)) }}
         />
-      </head>
-      <body className="relative min-h-screen overflow-x-hidden bg-gradient-to-br from-[#eaf9ff] via-[#fefefe] to-[#d4f3ff] text-black dark:from-[#050505] dark:via-[#0b1222] dark:to-[#010308] dark:text-white">
         <ThemeProvider defaultTheme="dark" attribute="class">
           <SiteChrome contact={contact}>
             {children}

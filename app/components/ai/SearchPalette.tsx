@@ -75,7 +75,8 @@ const PAGES = [
   { path: "/projects", title: "Projects", icon: <MdWorkOutline />, words: "projects work portfolio" },
   { path: "/blogs", title: "Blogs", icon: <MdArticle />, words: "blogs articles posts writing" },
   { path: "/match", title: "AI Job Match", icon: <MdAutoAwesome />, words: "ai job match recruiter hire fit" },
-  { path: "/contact", title: "Contact", icon: <MdMail />, words: "contact email hire reach message" },
+  { path: "/hire", title: "Interview me (hiring)", icon: <MdWorkOutline />, words: "hire hiring recruit job offer role interview questions freelance contract work together" },
+  { path: "/contact", title: "Contact", icon: <MdMail />, words: "contact email reach message" },
 ];
 
 const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

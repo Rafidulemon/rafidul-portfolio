@@ -33,7 +33,7 @@ function Timeline({
         <motion.div
           aria-hidden
           style={{ height: reduce ? "100%" : height }}
-          className="absolute left-[11px] top-1 w-0.5 rounded bg-gradient-to-b from-cyan-500 to-emerald-400"
+          className="absolute left-[11px] top-1 w-0.5 rounded bg-gradient-to-b from-cyan-500 to-teal-400"
         />
         <ol className="space-y-5">{children}</ol>
       </div>
@@ -54,7 +54,7 @@ function Entry({
     <motion.li
       initial={{ opacity: 0, x: 20 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, margin: "0px 0px 20% 0px" }}
       transition={{ duration: 0.45, delay: Math.min(index, 3) * 0.05 }}
       className="relative"
     >
@@ -62,11 +62,11 @@ function Entry({
         aria-hidden
         className={`absolute -left-8 top-5 flex h-6 w-6 items-center justify-center rounded-full border-2 ${
           current
-            ? "border-emerald-400 bg-emerald-500"
+            ? "border-amber-400 bg-amber-500"
             : "border-cyan-500 bg-white dark:bg-slate-900"
         }`}
       >
-        {current && <span className="absolute h-6 w-6 animate-ping rounded-full bg-emerald-400/50" />}
+        {current && <span className="absolute h-6 w-6 animate-ping rounded-full bg-amber-400/50" />}
         <span className={`h-2 w-2 rounded-full ${current ? "bg-white" : "bg-cyan-500"}`} />
       </span>
       <div className="rounded-2xl border border-black/10 bg-white/70 p-4 backdrop-blur transition hover:border-cyan-500/50 hover:shadow-lg hover:shadow-cyan-500/10 dark:border-white/10 dark:bg-white/[0.04] md:p-5">
@@ -85,10 +85,10 @@ export default function AboutTimeline({ about }: { about: AboutInfo }) {
         </span>
         <h2
           id="journey-heading"
-          className="mt-2 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
+          className="mt-2 scroll-mt-28 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
         >
           Experience &{" "}
-          <span className="bg-gradient-to-r from-cyan-500 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
             education
           </span>
         </h2>
@@ -121,7 +121,7 @@ export default function AboutTimeline({ about }: { about: AboutInfo }) {
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-medium ${
                       current
-                        ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                        ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
                         : "bg-black/5 text-gray-600 dark:bg-white/10 dark:text-gray-300"
                     }`}
                   >
@@ -130,6 +130,16 @@ export default function AboutTimeline({ about }: { about: AboutInfo }) {
                   </span>
                 </div>
                 {x.note && <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{x.note}</p>}
+                {x.highlights && x.highlights.length > 0 && (
+                  <ul className="mt-3 space-y-1.5 text-sm text-gray-700 dark:text-gray-300">
+                    {x.highlights.map((h) => (
+                      <li key={h} className="flex gap-2">
+                        <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-500" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </Entry>
             );
           })}

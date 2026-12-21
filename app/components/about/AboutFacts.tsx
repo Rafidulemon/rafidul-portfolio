@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MdCake, MdFlag, MdOutlineEmail, MdPhone, MdPlace, MdSchedule } from "react-icons/md";
+import { MdOutlineEmail, MdPhone, MdPlace, MdPublic, MdSchedule } from "react-icons/md";
 import type { AboutInfo, ContactInfo } from "@/types/content";
 
 export default function AboutFacts({ about, contact }: { about: AboutInfo; contact: ContactInfo }) {
@@ -20,8 +20,7 @@ export default function AboutFacts({ about, contact }: { about: AboutInfo; conta
       href: contact.phone_primary ? `tel:${contact.phone_primary.replace(/\s+/g, "")}` : "",
     },
     { icon: <MdSchedule />, label: "Replies", value: contact.response_time, href: "" },
-    { icon: <MdFlag />, label: "Nationality", value: about.personal.nationality, href: "" },
-    { icon: <MdCake />, label: "Born", value: about.personal.date_of_birth, href: "" },
+    { icon: <MdPublic />, label: "Time zone", value: contact.time_zone, href: "" },
   ].filter((f) => f.value);
 
   return (
@@ -50,7 +49,7 @@ export default function AboutFacts({ about, contact }: { about: AboutInfo; conta
               key={f.label}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, margin: "0px 0px 20% 0px" }}
               transition={{ delay: i * 0.06, duration: 0.4 }}
             >
               {f.href ? (

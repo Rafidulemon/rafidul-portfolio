@@ -8,6 +8,7 @@ import { FaGithub } from "react-icons/fa";
 import {
   MdArrowOutward,
   MdAutoAwesome,
+  MdLockOutline,
   MdOutlineCode,
   MdPhoneIphone,
   MdStar,
@@ -29,7 +30,7 @@ const sortProjects = (list: ProjectInfo[]) =>
         Number(b.category === "professional") - Number(a.category === "professional")
     );
 
-// Full class strings so Tailwind can see them at build time.
+// One accent colour for every type; the icon and label tell them apart.
 const TYPES: Record<
   TypeId,
   { label: string; icon: ReactNode; tile: string; glow: string; button: string }
@@ -37,23 +38,23 @@ const TYPES: Record<
   ai: {
     label: "AI",
     icon: <MdAutoAwesome />,
-    tile: "from-violet-500 to-fuchsia-500",
-    glow: "168,85,247",
-    button: "from-violet-600 to-fuchsia-500",
+    tile: "from-cyan-600 to-teal-500",
+    glow: "20,184,166",
+    button: "from-cyan-600 to-teal-500",
   },
   web: {
     label: "Web",
     icon: <MdOutlineCode />,
-    tile: "from-cyan-500 to-blue-500",
+    tile: "from-cyan-600 to-teal-500",
     glow: "6,182,212",
-    button: "from-cyan-600 to-blue-500",
+    button: "from-cyan-600 to-teal-500",
   },
   mobile: {
     label: "Mobile",
     icon: <MdPhoneIphone />,
-    tile: "from-amber-500 to-orange-500",
-    glow: "245,158,11",
-    button: "from-amber-500 to-orange-500",
+    tile: "from-cyan-600 to-teal-500",
+    glow: "20,184,166",
+    button: "from-cyan-600 to-teal-500",
   },
 };
 
@@ -86,7 +87,12 @@ function Pills<T extends string>({
   counts: Record<string, number>;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap items-center justify-center gap-2">
+    // One scrollable row on phones (instead of wrapping onto several lines), wrapped and centred from md up.
+    <div
+      role="group"
+      aria-label={label}
+      className="scrollbar-hidden -mx-6 flex w-[calc(100%+3rem)] items-center gap-2 overflow-x-auto px-6 py-1 md:mx-0 md:w-auto md:flex-wrap md:justify-center md:overflow-visible md:px-0"
+    >
       {items.map((item) => {
         const selected = value === item.id;
         return (
@@ -95,7 +101,7 @@ function Pills<T extends string>({
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(item.id)}
-            className="relative rounded-full px-4 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-cyan-700 dark:text-gray-300 dark:hover:text-cyan-200"
+            className="relative shrink-0 rounded-full px-4 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-cyan-700 dark:text-gray-300 dark:hover:text-cyan-200"
           >
             {selected ? (
               <motion.span
@@ -149,7 +155,7 @@ function ProjectCard({
       initial={reduce ? false : { opacity: 0, y: 28, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
       exit={reduce ? undefined : { opacity: 0, scale: 0.92 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, margin: "0px 0px 20% 0px" }}
       transition={{ type: "spring", stiffness: 240, damping: 26, delay: (index % 3) * 0.07 }}
       whileHover={reduce ? undefined : { y: -6 }}
       onPointerMove={onMove}
@@ -257,6 +263,16 @@ function ProjectCard({
               <FaGithub /> Code
             </a>
           )}
+          {/* No public demo or code (e.g. client work): say so instead of linking to a dead page. */}
+          {!project.live_link && !project.github_link && project.access_note && (
+            <Link
+              href="/contact"
+              title="Ask me for a demo"
+              className="flex items-center gap-1.5 rounded-full border border-dashed border-black/15 px-3.5 py-1.5 text-xs font-medium text-gray-600 transition hover:border-cyan-500 hover:text-cyan-700 dark:border-white/20 dark:text-gray-300 dark:hover:text-cyan-300"
+            >
+              <MdLockOutline /> {project.access_note}
+            </Link>
+          )}
           <button
             type="button"
             onClick={() =>
@@ -325,7 +341,7 @@ export default function ProjectsSection({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, margin: "0px 0px 20% 0px" }}
         transition={{ duration: 0.5 }}
         className="text-center"
       >
@@ -338,7 +354,7 @@ export default function ProjectsSection({
           className="mt-4 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl lg:text-5xl"
         >
           Selected{" "}
-          <span className="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
             work
           </span>
         </Title>
@@ -348,7 +364,7 @@ export default function ProjectsSection({
         </p>
       </motion.div>
 
-      <div className="mt-8 flex flex-col items-center gap-3">
+      <div className="mt-8 flex flex-col gap-2 md:items-center md:gap-3">
         <Pills
           label="Filter projects by type"
           items={TYPE_FILTERS}
@@ -405,9 +421,9 @@ export default function ProjectsSection({
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 20% 0px" }}
           transition={{ duration: 0.5 }}
-          className="mt-16 overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-emerald-500/15 p-8 text-center md:p-12"
+          className="mt-16 overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-teal-500/15 p-8 text-center md:p-12"
         >
           <h2 className="font-poppins text-2xl font-bold text-gray-900 dark:text-white md:text-4xl">
             Like what you see?
