@@ -50,7 +50,7 @@ type Row = {
   run: () => void;
 };
 
-export const openSearch = () => window.dispatchEvent(new Event("open-search"));
+export { openSearch } from "./search-events";
 
 const RECENT_KEY = "searchRecent";
 const SUGGESTIONS = ["AI projects", "Next.js", "tRPC and Prisma", "Blogs about AI agents"];
@@ -113,12 +113,13 @@ const Kbd = ({ children }: { children: ReactNode }) => (
   </kbd>
 );
 
-export default function SearchPalette() {
+export default function SearchPalette({ initiallyOpen = false }: { initiallyOpen?: boolean }) {
   const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const reduceMotion = useReducedMotion();
 
-  const [open, setOpen] = useState(false);
+  // Mounted on first use (see SearchLauncher), so it may need to open straight away.
+  const [open, setOpen] = useState(initiallyOpen);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [results, setResults] = useState<ApiResult[]>([]);

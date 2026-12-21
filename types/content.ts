@@ -111,6 +111,44 @@ export type SiteInfo = {
   faqs: { keywords: string[]; answer: string }[];
 };
 
+/** Small bits of site copy, edited in admin → Site settings. */
+export type SiteSettings = {
+  /** "20+": more than the projects listed, since client work can't all be shown. */
+  projects_shipped: string;
+  client_markets: string;
+  /** The rotating line under the hero name. */
+  hero_roles: string[];
+  languages: { name: string; level: string }[];
+  /** Quick questions in the chat window, with their instant answers (Markdown). */
+  chat_questions: { question: string; answer: string }[];
+  interview_starters: { group: string; question: string }[];
+  interview_follow_ups: string[];
+};
+
+/** Search appearance, edited in admin → SEO & search. */
+export type SeoInfo = {
+  /** The homepage <title>: the blue headline in Google. */
+  home_title: string;
+  home_description: string;
+  /** Appended to other pages' titles ("Projects | <suffix>"). */
+  title_suffix: string;
+  keywords: string[];
+  /** Default share image (Open Graph). Empty = the built-in portrait card. */
+  share_image: string;
+  /** The schema.org Person that search engines use to build a knowledge panel. */
+  person: {
+    job_title: string;
+    bio: string;
+    photo: string;
+    name_variants: string[];
+    knows_about: string[];
+    /** Extra profile pages (sameAs) beyond the social links in Contact details. */
+    other_profiles: string[];
+  };
+  pages: { path: string; title: string; description: string; noindex: boolean }[];
+  verification: { google: string; bing: string };
+};
+
 /** Blog posts written in the admin (stored in Postgres, Markdown body). */
 export type BlogPost = {
   id: number;

@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/app/lib/site";
+import { blogListAlternates, pageSeo } from "@/app/lib/seo";
 import BlogsList from "../components/blogs/BlogsList";
 import { getPublicBlogs } from "../lib/blog/store";
 
-const base = pageMetadata({
-  title: "Blog",
-  path: "/blogs",
-  description:
-    "Hands-on articles by Md. Rafidul Islam on Next.js, TypeScript, tRPC, AI developer tools like MCP and Codex, and building modern web products.",
-});
-
-export const metadata: Metadata = {
-  ...base,
-  alternates: {
-    ...base.alternates,
-    types: { "application/rss+xml": [{ url: "/blogs/rss.xml", title: "Md. Rafidul Islam – Blog" }] },
-  },
-};
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/blogs", { alternates: blogListAlternates });
+}
 
 const BlogsPage = async () => {
   const blogs = await getPublicBlogs();

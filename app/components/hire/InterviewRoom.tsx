@@ -30,24 +30,6 @@ const DETAILS_DRAFT = "hire-interview-draft"; // read by /hire/details
 const AVATAR = "portfolio/images/hero-image.png";
 const MAX_QUESTION = 500;
 
-// Shown in the empty conversation: one or two openers from each group.
-const STARTERS = [
-  ["Warm-up", "Tell me about yourself."],
-  ["Experience", "Walk me through a project you're most proud of."],
-  ["Experience", "Have you shipped AI or LLM features in production?"],
-  ["Technical", "How would you structure a large Next.js app?"],
-  ["Working style", "How do you work with remote teams in other time zones?"],
-  ["Working style", "Why should we hire you?"],
-] as const;
-
-// Natural follow-ups to the latest answer.
-const FOLLOW_UPS = [
-  "Can you give a specific example?",
-  "What exactly was your role there?",
-  "What would you do differently next time?",
-  "How would that apply to our team?",
-];
-
 function Avatar({ size = 40 }: { size?: number }) {
   return (
     <span className="relative shrink-0" style={{ width: size, height: size }}>
@@ -65,7 +47,19 @@ function Avatar({ size = 40 }: { size?: number }) {
   );
 }
 
-export default function InterviewRoom({ profile, intro }: { profile: CandidateProfile; intro: React.ReactNode }) {
+export default function InterviewRoom({
+  profile,
+  intro,
+  starters,
+  followUpOptions,
+}: {
+  profile: CandidateProfile;
+  intro: React.ReactNode;
+  /** Openers shown in the empty conversation (admin → Site settings). */
+  starters: { group: string; question: string }[];
+  /** Natural follow-ups offered after each answer. */
+  followUpOptions: string[];
+}) {
   const reduce = useReducedMotion();
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
@@ -292,7 +286,7 @@ export default function InterviewRoom({ profile, intro }: { profile: CandidatePr
     .slice(-MAX_TRANSCRIPT_TURNS)
     .map((t) => ({ q: t.q, a: t.a.slice(0, 3000) }));
 
-  const followUps = !streaming && last?.a && !last.error ? FOLLOW_UPS.filter((f) => !askedSet.has(f)).slice(0, 3) : [];
+  const followUps = !streaming && last?.a && !last.error ? followUpOptions.filter((f) => !askedSet.has(f)).slice(0, 3) : [];
   const ideas = INTERVIEW_QUESTIONS.map((g) => ({ ...g, items: g.items.filter((q) => !askedSet.has(q)) })).filter((g) => g.items.length);
 
   // ---------- after sending ----------
@@ -478,7 +472,7 @@ export default function InterviewRoom({ profile, intro }: { profile: CandidatePr
               <div className="pl-0 md:pl-[42px]">
                 <p className="mb-2 text-xs font-medium uppercase tracking-widest text-gray-500 dark:text-gray-400">Good first questions</p>
                 <div className="grid gap-2 sm:grid-cols-1 md:grid-cols-2">
-                  {STARTERS.map(([group, q]) => (
+                  {starters.map(({ group, question: q }) => (
                     <button
                       key={q}
                       type="button"

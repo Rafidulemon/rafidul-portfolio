@@ -2,7 +2,6 @@ import InterviewRoom from "../components/hire/InterviewRoom";
 import type { CandidateProfile } from "../components/hire/types";
 import { getContent } from "../lib/content/store";
 import { shortRole } from "../lib/name";
-import { PROJECTS_SHIPPED } from "../lib/site";
 
 const STEPS = ["Ask your questions", "Get answers from my real work", "Send me the transcript"];
 
@@ -10,10 +9,11 @@ const STEPS = ["Ask your questions", "Get answers from my real work", "Send me t
 const STACK_ORDER = ["Next.js", "React", "TypeScript", "React Native", "Node.js", "OpenAI API", "tRPC", "PostgreSQL"];
 
 export default async function HirePage() {
-  const [about, contact, skills] = await Promise.all([
+  const [about, contact, skills, settings] = await Promise.all([
     getContent("about"),
     getContent("contact"),
     getContent("skills"),
+    getContent("settings"),
   ]);
 
   const current = about.experience.find((x) => /present|current|now/i.test(x.period));
@@ -32,10 +32,10 @@ export default async function HirePage() {
     current: current ? { role: current.role, company: current.company } : null,
     stats: [
       { label: "Years building", value: `${years}+` },
-      { label: "Projects shipped", value: PROJECTS_SHIPPED },
+      { label: "Projects shipped", value: settings.projects_shipped },
       { label: "Companies", value: String(companies) },
     ],
-    languages: ["English", "Bengali", "Japanese"],
+    languages: settings.languages.map((l) => l.name),
     stack: stack.length ? stack : skills.slice(0, 6).map((s) => s.skill_name),
     cv: "/md_rafidul_islam_resume.pdf",
     links: [social("linkedin"), social("github")]
@@ -73,7 +73,12 @@ export default async function HirePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl">
-      <InterviewRoom profile={profile} intro={intro} />
+      <InterviewRoom
+        profile={profile}
+        intro={intro}
+        starters={settings.interview_starters}
+        followUpOptions={settings.interview_follow_ups}
+      />
     </div>
   );
 }

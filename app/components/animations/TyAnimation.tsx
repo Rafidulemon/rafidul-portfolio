@@ -2,21 +2,14 @@
 
 import { TypeAnimation } from "react-type-animation";
 
-/** Rotating role line under the hero name. Decorative: the static text is in the page for crawlers and screen readers. */
-const ROLES = [
-  "Full-stack engineer",
-  2000,
-  "AI product builder",
-  1500,
-  "Next.js & TypeScript specialist",
-  1500,
-  "React Native developer",
-  1500,
-];
-
-const TyAnimation = () => (
+/**
+ * Rotating role line under the hero name (admin → Site settings). Decorative: the static text
+ * is in the page for crawlers and screen readers.
+ */
+const TyAnimation = ({ roles }: { roles: string[] }) => (
   <TypeAnimation
-    sequence={ROLES}
+    // The first role stays a little longer.
+    sequence={roles.flatMap((role, i) => [role, i === 0 ? 2000 : 1500])}
     wrapper="span"
     speed={50}
     repeat={Infinity}

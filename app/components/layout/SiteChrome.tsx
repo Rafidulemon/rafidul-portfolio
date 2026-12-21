@@ -7,17 +7,19 @@ import ChatIcon from "../display/ChatIcon";
 import TechBackground from "../display/TechBackground";
 import NeuralNet from "../display/NeuralNet";
 import CircuitTraces from "../display/CircuitTraces";
-import SearchPalette from "../ai/SearchPalette";
+import SearchLauncher from "../ai/SearchLauncher";
 import PageViewTracker from "../analytics/PageViewTracker";
-import type { ContactInfo } from "@/types/content";
+import type { ContactInfo, SiteSettings } from "@/types/content";
 
 /** Public-site frame. The admin area renders bare, with its own layout. */
 export default function SiteChrome({
   children,
   contact,
+  chatQuestions,
 }: {
   children: React.ReactNode;
   contact: ContactInfo;
+  chatQuestions: SiteSettings["chat_questions"];
 }) {
   const path = usePathname();
   if (path.startsWith("/admin")) return <>{children}</>;
@@ -47,8 +49,8 @@ export default function SiteChrome({
           {children}
         </main>
         {/* The interview page is its own AI conversation; a second chat launcher would compete with it. */}
-        {path !== "/hire" && <ChatIcon />}
-        <SearchPalette />
+        {path !== "/hire" && <ChatIcon questions={chatQuestions} />}
+        <SearchLauncher />
         <Footer contact={contact} />
       </div>
     </div>

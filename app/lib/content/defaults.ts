@@ -4,10 +4,14 @@ import projects from "../../data/projects.json";
 import contact from "../../data/contact.json";
 import faqs from "../../data/faqs.json";
 import { rafidProfile } from "../../data/rafid-info";
+import { siteSettingsDefaults } from "../../data/site-settings";
+import { SEO_PAGES } from "../seo-pages";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "../site";
 import type {
   AboutInfo,
   ContactInfo,
   ProjectInfo,
+  SeoInfo,
   ServiceInfo,
   SiteInfo,
   SkillInfo,
@@ -136,6 +140,44 @@ export const DEFAULTS = {
     profile: rafidProfile.trim(),
     faqs: faqs as SiteInfo["faqs"],
   } as SiteInfo,
+  settings: siteSettingsDefaults,
+  seo: {
+    home_title: SITE_TITLE,
+    home_description: SITE_DESCRIPTION,
+    title_suffix: SITE_NAME,
+    keywords: [
+      "Md. Rafidul Islam",
+      "Md Rafidul Islam",
+      "Rafidul Islam",
+      "Rafid",
+      "Full-stack engineer Bangladesh",
+      "Next.js developer",
+      "React Native developer",
+      "AI engineer",
+    ],
+    share_image: "",
+    person: {
+      job_title: "Full-Stack Software Engineer",
+      bio: "Md. Rafidul Islam (Rafid) is a full-stack software engineer in Dhaka, Bangladesh, building AI-powered web and mobile products with Next.js, TypeScript and React Native.",
+      photo: "portfolio/images/about-photo.jpg",
+      name_variants: ["Rafid", "Rafidul Islam", "Md Rafidul Islam", "Rafidul Emon"],
+      knows_about: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "React Native",
+        "Node.js",
+        "tRPC",
+        "Prisma",
+        "OpenAI",
+        "LangChain",
+        "Retrieval-augmented generation",
+      ],
+      other_profiles: [],
+    },
+    pages: SEO_PAGES.map(({ path, title, description }) => ({ path, title, description, noindex: false })),
+    verification: { google: "5wiKa8lQKL-XM3zooTfAV2af_gLy8uoYkPWNczGPb9s", bing: "" },
+  } as SeoInfo,
   // Legacy (hand-coded) blog posts hidden from the public site (unhide them in admin → Blogs).
   // Hidden by default: broad trend/news explainers that read as generic next to hands-on posts.
   blog_meta: { hidden: ["5", "6", "7", "8", "9", "10", "12", "13", "14", "18"] as string[] },

@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/app/lib/site";
+import { pageSeo } from "@/app/lib/seo";
 import ContactForm from "../components/contact/ContactForm";
 import ContactInfo from "../components/contact/ContactInfo";
 import Link from "next/link";
 import { MdArrowForward, MdWorkOutline } from "react-icons/md";
 import { getContent } from "../lib/content/store";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact",
-  path: "/contact",
-  description:
-    "Get in touch with Md. Rafidul Islam for full-time roles, freelance projects and collaborations. Replies within 24 hours on business days.",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/contact");
+}
 
 const ContactPage = async () => {
   const contact = await getContent("contact");

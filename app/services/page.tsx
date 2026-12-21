@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/app/lib/site";
+import { pageSeo } from "@/app/lib/seo";
 import ServicesSection from "../components/services/ServicesSection";
 import { getContent } from "../lib/content/store";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Services",
-  path: "/services",
-  description:
-    "AI integration, web and SaaS development, Shopify themes, mobile apps, Chrome extensions, APIs, SEO and GEO by Md. Rafidul Islam.",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/services");
+}
 
 const ServicesPage = async () => {
   const services = await getContent("services");

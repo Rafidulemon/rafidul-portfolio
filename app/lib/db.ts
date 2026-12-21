@@ -106,6 +106,26 @@ export function ensureSchema(): Promise<void> {
         hash text not null,
         vec jsonb not null
       )`;
+      // Admin sign-in. Sessions are server-side so they can be listed and revoked; the cookie
+      // carries a signed random id whose SHA-256 is the row id.
+      await sql`create table if not exists admin_sessions (
+        id text primary key,
+        created_at timestamptz not null default now(),
+        last_seen_at timestamptz not null default now(),
+        expires_at timestamptz not null,
+        revoked_at timestamptz,
+        ip text not null default '',
+        user_agent text not null default ''
+      )`;
+      await sql`create table if not exists admin_login_attempts (
+        id bigserial primary key,
+        ip text not null default '',
+        user_agent text not null default '',
+        ok boolean not null,
+        reason text not null default '',
+        created_at timestamptz not null default now()
+      )`;
+      await sql`create index if not exists admin_login_attempts_created_idx on admin_login_attempts (created_at desc)`;
     })().catch((error) => {
       schemaPromise = null;
       throw error;

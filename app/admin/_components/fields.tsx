@@ -47,7 +47,7 @@ export function MediaLibrary({ onPick, onClose }: { onPick: (key: string) => voi
       aria-label="Media library"
     >
       <div
-        className="max-h-[80vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-5 shadow-2xl dark:bg-slate-900"
+        className="max-h-[80vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-5 shadow-2xl dark:bg-[#0b0e14]"
         onMouseDown={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -62,7 +62,7 @@ export function MediaLibrary({ onPick, onClose }: { onPick: (key: string) => voi
         )}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {items?.map((m) => (
-            <div key={m.id} className="group relative overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700">
+            <div key={m.id} className="group relative overflow-hidden rounded-lg border border-slate-200 dark:border-white/[0.12]">
               <button type="button" onClick={() => onPick(m.key)} className="block w-full">
                 <img src={m.url} alt={m.name} className="aspect-square w-full object-cover" />
               </button>
@@ -111,7 +111,7 @@ export function ImageField({
   return (
     <div>
       <div className="flex items-start gap-3">
-        <div className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
+        <div className="flex h-16 w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-50 dark:border-white/[0.12] dark:bg-white/[0.06]">
           {value ? (
             <img src={mediaUrl(value)} alt="" className="h-full w-full object-contain" />
           ) : (
@@ -312,7 +312,7 @@ export function FieldRenderer({
 
     case "group":
       return (
-        <fieldset className="rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+        <fieldset className="rounded-lg border border-slate-200 p-4 dark:border-white/[0.12]">
           <legend className="px-2 text-sm font-semibold text-slate-800 dark:text-slate-200">{field.label}</legend>
           <FieldGrid
             fields={field.fields}
@@ -390,7 +390,7 @@ function ListField({
       <Label help={field.help}>{field.label}</Label>
       <div className="space-y-2">
         {items.map((item, i) => (
-          <div key={i} className="rounded-lg border border-slate-200 dark:border-slate-700">
+          <div key={i} className="rounded-lg border border-slate-200 dark:border-white/[0.12]">
             <div className="flex items-center gap-2 px-3 py-2">
               <button
                 type="button"
@@ -419,7 +419,7 @@ function ListField({
               </Button>
             </div>
             {isOpen(i) && (
-              <div className="border-t border-slate-200 p-3 dark:border-slate-700">
+              <div className="border-t border-slate-200 p-3 dark:border-white/[0.12]">
                 <FieldGrid
                   fields={field.fields}
                   value={item}
