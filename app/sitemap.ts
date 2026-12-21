@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublicBlogs } from "./lib/blog/store";
+import { noindexPaths } from "./lib/seo";
 import { absoluteUrl } from "./lib/site";
 
 export const revalidate = 3600;
@@ -17,6 +18,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: absoluteUrl("/match"), changeFrequency: "yearly", priority: 0.5 },
   ];
 
+  let hidden = new Set<string>();
+  try {
+    hidden = await noindexPaths();
+  } catch (error) {
+    console.error("[sitemap] could not read SEO settings:", error);
+  }
+  const listed = pages.filter((p) => !hidden.has(new URL(p.url).pathname));
+
   let posts: MetadataRoute.Sitemap = [];
   try {
     const blogs = await getPublicBlogs();
@@ -29,5 +38,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (error) {
     console.error("[sitemap] could not list blog posts:", error);
   }
-  return [...pages, ...posts];
+  return [...listed, ...posts];
 }

@@ -11,7 +11,7 @@ export type HeroStat = { value: string; label: string };
  * Server-rendered hero: the name (h1), role and bio are plain HTML, so crawlers that don't
  * run JavaScript read them. Only the rotating role line and the AI box hydrate.
  */
-export default function Hero({ about, stats }: { about: AboutInfo; stats: HeroStat[] }) {
+export default function Hero({ about, stats, roles }: { about: AboutInfo; stats: HeroStat[]; roles: string[] }) {
   return (
     <section aria-labelledby="hero-heading" className="mx-auto grid w-full max-w-7xl grid-cols-12 md:items-center">
       {/* Small portrait on phones */}
@@ -43,7 +43,7 @@ export default function Hero({ about, stats }: { about: AboutInfo; stats: HeroSt
             {about.personal.occupation || "Full-stack engineer"} building AI-powered web and mobile products
           </span>
           <span className="text-cyan-600 dark:text-cyan-400" aria-hidden>
-            <TyAnimation />
+            <TyAnimation roles={roles} />
           </span>
         </p>
 

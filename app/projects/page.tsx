@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/app/lib/site";
+import { pageSeo } from "@/app/lib/seo";
 import ProjectsSection from "../components/projects/ProjectsSection";
 import { getContent } from "../lib/content/store";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Projects",
-  path: "/projects",
-  description:
-    "Production SaaS platforms, AI products, web and mobile apps built by Md. Rafidul Islam with Next.js, TypeScript, tRPC, Prisma and OpenAI.",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/projects");
+}
 
 const ProjectsPage = async () => {
   const projects = await getContent("projects");

@@ -1,6 +1,6 @@
 import { mediaUrl } from "./media";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from "./site";
-import type { AboutInfo, ContactInfo } from "@/types/content";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "./site";
+import type { AboutInfo, ContactInfo, SeoInfo } from "@/types/content";
 
 /**
  * schema.org structured data (JSON-LD). One Person entity with a stable @id that every page
@@ -9,14 +9,24 @@ import type { AboutInfo, ContactInfo } from "@/types/content";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-const absoluteMedia = (key: string) => {
+export const absoluteMedia = (key: string) => {
   const url = mediaUrl(key);
   return url.startsWith("http") ? url : absoluteUrl(url);
 };
 
 /** Site-wide graph: the Person and the WebSite. Rendered once, in the root layout. */
-export function siteGraph(contact: ContactInfo, about?: AboutInfo) {
-  const current = about?.experience.find((x) => /present|current|now/i.test(x.period));
+export function siteGraph(contact: ContactInfo, about: AboutInfo, seo: SeoInfo) {
+  const current = about.experience.find((x) => /present|current|now/i.test(x.period));
+  const schools = Array.from(new Set(about.education.map((e) => e.institution.trim()).filter(Boolean)));
+  // Every profile that is about this person. Matching profiles that link back here are what
+  // let search engines connect the name to this site.
+  const sameAs = Array.from(
+    new Set(
+      [...contact.socials.map((s) => s.url), ...seo.person.other_profiles].filter((u) =>
+        /^https:\/\//.test(u)
+      )
+    )
+  );
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -24,11 +34,16 @@ export function siteGraph(contact: ContactInfo, about?: AboutInfo) {
         "@type": "Person",
         "@id": PERSON_ID,
         name: SITE_NAME,
-        alternateName: ["Rafid", "Rafidul Islam", "Md Rafidul Islam", "Rafidul Emon"],
+        alternateName: seo.person.name_variants,
         url: SITE_URL,
-        image: absoluteMedia("portfolio/images/about-photo.jpg"),
-        jobTitle: "Full-Stack Software Engineer",
-        description: SITE_DESCRIPTION,
+        mainEntityOfPage: { "@id": `${absoluteUrl("/")}#profile` },
+        image: {
+          "@type": "ImageObject",
+          url: absoluteMedia(seo.person.photo || "portfolio/images/about-photo.jpg"),
+          caption: SITE_NAME,
+        },
+        jobTitle: seo.person.job_title,
+        description: seo.person.bio || seo.home_description,
         ...(current && {
           worksFor: {
             "@type": "Organization",
@@ -41,21 +56,13 @@ export function siteGraph(contact: ContactInfo, about?: AboutInfo) {
           addressLocality: "Dhaka",
           addressCountry: "BD",
         },
-        alumniOf: { "@type": "CollegeOrUniversity", name: "BRAC University" },
-        knowsAbout: [
-          "Next.js",
-          "React",
-          "TypeScript",
-          "React Native",
-          "Node.js",
-          "tRPC",
-          "Prisma",
-          "OpenAI",
-          "LangChain",
-          "Retrieval-augmented generation",
-        ],
+        ...(schools.length > 0 && {
+          alumniOf: schools.map((name) => ({ "@type": "EducationalOrganization", name })),
+        }),
+        knowsAbout: seo.person.knows_about,
         knowsLanguage: ["bn", "en", "ja"],
-        sameAs: contact.socials.map((s) => s.url).filter((u) => /^https:\/\//.test(u)),
+        ...(contact.email && { email: `mailto:${contact.email}` }),
+        sameAs,
       },
       {
         "@type": "WebSite",
@@ -63,7 +70,7 @@ export function siteGraph(contact: ContactInfo, about?: AboutInfo) {
         url: SITE_URL,
         name: SITE_NAME,
         alternateName: ["Rafid's portfolio", "Rafidul Islam portfolio"],
-        description: SITE_DESCRIPTION,
+        description: seo.home_description,
         inLanguage: "en",
         publisher: { "@id": PERSON_ID },
         author: { "@id": PERSON_ID },

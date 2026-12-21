@@ -7,7 +7,8 @@ import { PageLoader } from "@/app/components/display/Spinner";
 import { mediaUrl } from "@/app/lib/media";
 import { SECTIONS } from "./specs";
 import { FieldGrid, FieldRenderer, isCompact, type Errors } from "./fields";
-import { Button, Card, api, cx, inputCls, useToasts, useUnsavedWarning } from "./ui";
+import SeoTools from "./SeoTools";
+import { Badge, Button, Card, api, cx, inputCls, useToasts, useUnsavedWarning } from "./ui";
 
 type Loaded = { data: any; customized: boolean; updatedAt: string | null };
 
@@ -155,22 +156,23 @@ export default function SectionEditor({ sectionKey }: { sectionKey: string }) {
 
   return (
     <div>
-      {/* Header + save bar */}
-      <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90 md:-mx-8 md:px-8">
+      {/* Header + save bar (sticks under the admin top bar) */}
+      <div className="sticky top-14 z-20 -mx-4 -mt-6 mb-6 border-b border-slate-200/80 bg-slate-50/85 px-4 py-4 backdrop-blur-xl dark:border-white/[0.06] dark:bg-[#07090d]/85 md:-mx-8 md:-mt-8 md:px-8">
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-bold text-slate-900 dark:text-white">{spec.title}</h1>
+            <div className="flex items-center gap-2">
+              <h1 className="truncate font-poppins text-xl font-semibold tracking-tight text-slate-900 dark:text-white">{spec.title}</h1>
+              {meta.customized ? <Badge tone="green">Customised</Badge> : <Badge>Original</Badge>}
+            </div>
             <p className="truncate text-xs text-slate-500 dark:text-slate-400">
               {meta.customized
-                ? `Customised${meta.updatedAt ? ` · last saved ${new Date(meta.updatedAt).toLocaleString()}` : ""}`
-                : "Showing the original content (not yet edited in the admin)"}
+                ? meta.updatedAt
+                  ? `Last saved ${new Date(meta.updatedAt).toLocaleString()} · later code updates to this section won't show until you revert`
+                  : "Saved"
+                : "Showing the content the site shipped with. Saving keeps your version from then on."}
             </p>
           </div>
-          {dirty && (
-            <span className="rounded-full bg-amber-500/15 px-3 py-1 text-xs font-medium text-amber-700 dark:text-amber-300">
-              Unsaved changes
-            </span>
-          )}
+          {dirty && <Badge tone="amber">Unsaved changes</Badge>}
           <a href={spec.publicPath} target="_blank" rel="noopener noreferrer" className="text-sm text-cyan-700 hover:underline dark:text-cyan-300">
             View on site ↗
           </a>
@@ -184,7 +186,9 @@ export default function SectionEditor({ sectionKey }: { sectionKey: string }) {
           </Button>
         </div>
       </div>
-      <p className="-mt-3 mb-6 text-sm text-slate-600 dark:text-slate-400">{spec.description}</p>
+      <p className="-mt-2 mb-6 max-w-3xl text-sm text-slate-600 dark:text-slate-400">{spec.description}</p>
+
+      {sectionKey === "seo" && data && <SeoTools data={data} />}
 
       {/* LIST MODE */}
       {spec.mode === "list" && (
@@ -212,15 +216,15 @@ export default function SectionEditor({ sectionKey }: { sectionKey: string }) {
                       type="button"
                       onClick={() => setSelected(index)}
                       className={cx(
-                        "flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition",
+                        "flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition",
                         selected === index
-                          ? "border-cyan-500 bg-cyan-500/10"
-                          : "border-transparent hover:bg-slate-100 dark:hover:bg-slate-800/60",
+                          ? "border-cyan-500/50 bg-cyan-500/10"
+                          : "border-transparent hover:bg-slate-100 dark:hover:bg-white/[0.04]",
                         hasError && "border-red-500"
                       )}
                     >
                       {image !== undefined && (
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-slate-100 dark:bg-slate-800">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-slate-100 dark:bg-white/[0.06]">
                           {image ? <img src={mediaUrl(image)} alt="" className="h-full w-full object-cover" /> : null}
                         </span>
                       )}

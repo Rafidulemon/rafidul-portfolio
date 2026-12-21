@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/app/lib/site";
+import { pageSeo } from "@/app/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "AI Job Match",
-  path: "/match",
-  description:
-    "Paste a job description and get an honest, AI-generated match report against Md. Rafidul Islam's real experience and projects.",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/match");
+}
 
 export default function MatchLayout({
   children,

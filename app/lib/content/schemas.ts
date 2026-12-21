@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { ContentKey } from "./defaults";
+import { SEO_PATHS } from "../seo-pages";
 
 const str = (max = 300) => z.string().trim().max(max);
 const req = (max = 300) => z.string().trim().min(1, "Required").max(max);
@@ -110,6 +111,61 @@ const info = z.object({
   faqs: z.array(z.object({ keywords: tags(15), answer: req(1500) })).max(100),
 });
 
+// A search-engine verification code. Accepts the bare code or the whole <meta … content="…"> tag.
+const verificationCode = z.preprocess(
+  (v) => (typeof v === "string" ? (v.match(/content\s*=\s*["']([^"']+)["']/i)?.[1] ?? v).trim() : v),
+  z
+    .string()
+    .max(200)
+    .regex(/^[A-Za-z0-9_\-=.+/]*$/, "Paste the code from the verification meta tag")
+);
+const httpsLinks = z.preprocess(
+  (v) => (Array.isArray(v) ? v.map((s) => (typeof s === "string" ? s.trim() : s)).filter(Boolean) : v),
+  z.array(z.string().max(500).regex(/^https:\/\/[^\s]+$/i, "Use a full https:// address")).max(20)
+);
+
+// Multi-line fields arrive as one entry per line; blank lines are dropped.
+const cleanLines = (v: unknown) =>
+  Array.isArray(v) ? v.map((s) => (typeof s === "string" ? s.trim() : s)).filter(Boolean) : v;
+
+const settings = z.object({
+  projects_shipped: req(20),
+  client_markets: str(40),
+  hero_roles: z.preprocess(cleanLines, z.array(req(60)).min(1, "Add at least one role").max(8)),
+  languages: z.array(z.object({ name: req(40), level: str(80) })).max(8),
+  chat_questions: z.array(z.object({ question: req(120), answer: req(1500) })).max(8),
+  interview_starters: z.array(z.object({ group: req(40), question: req(200) })).max(10),
+  interview_follow_ups: z.preprocess(cleanLines, z.array(req(200)).max(8)),
+});
+
+const seo = z.object({
+  home_title: req(120),
+  home_description: req(320),
+  title_suffix: str(80),
+  keywords: tags(30),
+  share_image: image,
+  person: z.object({
+    job_title: req(100),
+    bio: str(500),
+    photo: image,
+    name_variants: tags(10),
+    knows_about: tags(40),
+    other_profiles: httpsLinks,
+  }),
+  pages: z
+    .array(
+      z.object({
+        path: z.enum(SEO_PATHS),
+        title: req(120),
+        description: str(320),
+        noindex: z.boolean(),
+      })
+    )
+    .max(SEO_PATHS.length)
+    .refine((pages) => new Set(pages.map((p) => p.path)).size === pages.length, "Each page can only be listed once"),
+  verification: z.object({ google: verificationCode, bing: verificationCode }),
+});
+
 const blogMeta = z.object({ hidden: z.array(z.string().max(100)).max(200) });
 
 export const SCHEMAS = {
@@ -120,6 +176,8 @@ export const SCHEMAS = {
   about,
   info,
   blog_meta: blogMeta,
+  settings,
+  seo,
 } satisfies Record<ContentKey, z.ZodTypeAny>;
 
 export const blogPostInput = z.object({

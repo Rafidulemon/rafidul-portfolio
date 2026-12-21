@@ -22,7 +22,9 @@ function resolveSiteUrl(): string {
 
 export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Md. Rafidul Islam";
-export const SITE_TITLE = "Md. Rafidul Islam – Full-Stack Engineer (Next.js, React Native, AI)";
+/** Defaults for admin → SEO & search (used until that section is saved). */
+// Under 60 characters so Google shows it whole; the name comes first for name searches.
+export const SITE_TITLE = "Md. Rafidul Islam – Full-Stack & AI Software Engineer";
 export const SITE_DESCRIPTION =
   "Portfolio of Md. Rafidul Islam (Rafid), a full-stack engineer in Dhaka building AI-powered web and mobile products with Next.js, TypeScript and React Native.";
 
@@ -35,34 +37,3 @@ export const PROJECTS_SHIPPED = "20+";
 /** Absolute URL for a site path ("/blogs/x" → "https://…/blogs/x"). */
 export const absoluteUrl = (path = "/") =>
   `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
-
-/**
- * Metadata for a top-level page. Child segments replace (not merge) the parent's
- * openGraph/twitter objects, so each page sets them in full.
- */
-export function pageMetadata({
-  title,
-  description,
-  path,
-}: {
-  title: string;
-  description: string;
-  path: string;
-}) {
-  const fullTitle = `${title} | ${SITE_NAME}`;
-  return {
-    // Absolute, so nested layouts (e.g. /hire/details) can't lose the "| name" suffix.
-    title: { absolute: fullTitle },
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: "website" as const,
-      siteName: SITE_NAME,
-      url: path,
-      title: fullTitle,
-      description,
-      locale: "en_US",
-    },
-    twitter: { card: "summary_large_image" as const, title: fullTitle, description },
-  };
-}

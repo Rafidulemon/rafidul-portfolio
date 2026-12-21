@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PROJECTS_SHIPPED, pageMetadata } from "@/app/lib/site";
+import { pageSeo } from "@/app/lib/seo";
 import AboutHero from "../components/about/AboutHero";
 import AboutFacts from "../components/about/AboutFacts";
 import AboutSkills from "../components/about/AboutSkills";
@@ -10,19 +10,17 @@ import { getContent } from "../lib/content/store";
 import { givenName } from "../lib/name";
 import { jsonLd, profilePage } from "../lib/schema";
 
-export const metadata: Metadata = pageMetadata({
-  title: "About",
-  path: "/about",
-  description:
-    "About Md. Rafidul Islam (Rafid): full-stack engineer in Dhaka building AI-powered web and mobile products. Experience, education and stack.",
-});
+export function generateMetadata(): Promise<Metadata> {
+  return pageSeo("/about");
+}
 
 const AboutPage = async () => {
-  const [about, contact, projects, skills] = await Promise.all([
+  const [about, contact, projects, skills, settings] = await Promise.all([
     getContent("about"),
     getContent("contact"),
     getContent("projects"),
     getContent("skills"),
+    getContent("settings"),
   ]);
 
   // Live numbers derived from the content you manage in the admin panel.
@@ -30,7 +28,7 @@ const AboutPage = async () => {
   const companies = new Set(about.experience.map((x) => x.company.trim().toLowerCase())).size;
   const stats = [
     { label: "Years building", value: `${years}+` },
-    { label: "Projects shipped", value: PROJECTS_SHIPPED },
+    { label: "Projects shipped", value: settings.projects_shipped },
     { label: "Companies", value: String(companies) },
   ];
 
@@ -42,7 +40,7 @@ const AboutPage = async () => {
       />
       <AboutHero about={about} contact={contact} stats={stats} />
       <AboutFacts about={about} contact={contact} />
-      <AboutSkills about={about} skills={skills} />
+      <AboutSkills about={about} skills={skills} languages={settings.languages} />
       <AboutTimeline about={about} />
       <ProjectsSection projects={projects} compact />
       <AboutAskAI firstName={givenName(about.name)} />

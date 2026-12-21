@@ -40,44 +40,20 @@ type ChatMessage = { sender: "user" | "bot"; text: string };
 const STORAGE_KEY = "chatMessages";
 const MAX_INPUT_CHARS = 500;
 
-const faq = [
-  {
-    question: "What services do you offer?",
-    answer:
-      "AI features and chatbots, web apps and SaaS products, Shopify themes, mobile apps, Chrome extensions and APIs, plus SEO and GEO so you show up on Google and in AI answers. I build with Next.js, TypeScript and React Native, from UI/UX to production.\n\nSee them all on the [services page](/services).",
-  },
-  {
-    question: "Can I hire you for contract work?",
-    answer:
-      "Yes! I take on full-time, contract and freelance work. The quickest way to start is to interview me: ask your own questions, get answers from my real work, then send me the transcript and I'll reply within 24 hours.\n\n[[hire]]",
-  },
-  {
-    question: "Which recent projects are you proud of?",
-    answer:
-      "I recently shipped MoeGuide, Suirikyou, and Raggie—SaaS products that mix AI assistants, subscription billing, and complex dashboards.",
-  },
-  {
-    question: "Do you have experience with AI integrations?",
-    answer:
-      "Absolutely. I have hands-on experience with OpenAI, LangChain, Pinecone, and custom RAG pipelines for production apps.",
-  },
-  {
-    question: "How quickly can you start?",
-    answer:
-      "I can usually kick off within two weeks. Let me know the deliverables and we can align on a schedule.",
-  },
-];
 
 const ChatbotModal = ({
   isOpen,
   onClose,
   initialPrompt,
   onPromptConsumed,
+  faq,
 }: {
   isOpen: boolean;
   onClose: () => void;
   initialPrompt?: string | null;
   onPromptConsumed?: () => void;
+  /** Quick questions with instant answers (admin → Site settings). */
+  faq: { question: string; answer: string }[];
 }) => {
   const reduce = useReducedMotion();
   const [messages, setMessages] = useState<ChatMessage[]>([]);

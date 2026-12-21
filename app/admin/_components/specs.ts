@@ -1,4 +1,5 @@
 import type { ContentKey } from "@/app/lib/content/defaults";
+import { SEO_PAGES, seoPageLabel } from "@/app/lib/seo-pages";
 
 export type Option = { value: string; label: string };
 
@@ -324,6 +325,206 @@ export const SECTIONS: Record<string, SectionSpec> = {
       },
     ],
   },
+
+  settings: {
+    key: "settings",
+    title: "Site settings",
+    description:
+      "Numbers and small bits of copy used around the site: homepage stats, the rotating roles, spoken languages, and the suggested questions in the chat and interview room.",
+    mode: "object",
+    publicPath: "/",
+    fields: [
+      {
+        kind: "text",
+        name: "projects_shipped",
+        label: "Projects shipped",
+        help: "Shown on the homepage, About and the interview card, e.g. 20+.",
+      },
+      {
+        kind: "text",
+        name: "client_markets",
+        label: "Client markets",
+        help: "Homepage stat, e.g. JP · UK. Leave empty to hide it.",
+      },
+      {
+        kind: "lines",
+        name: "hero_roles",
+        label: "Rotating roles under your name",
+        rows: 4,
+        help: "One per line; they type out in turn on the homepage.",
+      },
+      {
+        kind: "list",
+        name: "languages",
+        label: "Spoken languages",
+        help: "Shown on About and on the interview card.",
+        itemTitle: (l) => l.name || "New language",
+        blank: () => ({ name: "", level: "" }),
+        fields: [
+          { kind: "text", name: "name", label: "Language" },
+          { kind: "text", name: "level", label: "Level", placeholder: "Native, Fluent, Intermediate…" },
+        ],
+      },
+      {
+        kind: "list",
+        name: "chat_questions",
+        label: "Chat quick questions",
+        help: "Buttons in the chat window. Clicking one shows your answer instantly, without the AI. Markdown links work; [[hire]] adds the interview card and [[contact]] the contact card.",
+        itemTitle: (q) => q.question || "New question",
+        blank: () => ({ question: "", answer: "" }),
+        fields: [
+          { kind: "text", name: "question", label: "Question" },
+          { kind: "textarea", name: "answer", label: "Answer", rows: 4 },
+        ],
+      },
+      {
+        kind: "list",
+        name: "interview_starters",
+        label: "Interview room: first questions",
+        help: "Suggested questions a hiring manager sees before asking anything.",
+        itemTitle: (q) => q.question || "New question",
+        blank: () => ({ group: "Experience", question: "" }),
+        fields: [
+          { kind: "text", name: "group", label: "Group", placeholder: "Warm-up, Experience, Technical…" },
+          { kind: "text", name: "question", label: "Question" },
+        ],
+      },
+      {
+        kind: "lines",
+        name: "interview_follow_ups",
+        label: "Interview room: follow-up suggestions",
+        rows: 4,
+        help: "Offered after each answer, one per line.",
+      },
+    ],
+  },
+
+  seo: {
+    key: "seo",
+    title: "SEO & search",
+    description:
+      "How you appear in Google, Bing and AI answers: titles, descriptions, your share image, the facts that tie your name to this site, and search-engine verification.",
+    mode: "object",
+    publicPath: "/",
+    fields: [
+      {
+        kind: "text",
+        name: "home_title",
+        label: "Homepage title",
+        help: "The blue headline in Google. Start with your full name; Google shows about 55–60 characters.",
+      },
+      {
+        kind: "text",
+        name: "title_suffix",
+        label: "Title suffix",
+        help: "Added after other pages' titles (“Projects | …”). Skipped when a title already contains it.",
+      },
+      {
+        kind: "textarea",
+        name: "home_description",
+        label: "Homepage description",
+        rows: 3,
+        help: "The grey text under the title. Mention your name, role and city; 120–160 characters.",
+      },
+      {
+        kind: "image",
+        name: "share_image",
+        label: "Share image",
+        help: "Shown when a link is shared on LinkedIn, WhatsApp, X or Slack. Use 1200×630. Leave empty for the built-in card with your portrait.",
+      },
+      {
+        kind: "group",
+        name: "person",
+        label: "You, as search engines see you",
+        fields: [
+          { kind: "text", name: "job_title", label: "Job title" },
+          {
+            kind: "tags",
+            name: "name_variants",
+            label: "Other names people search for",
+            help: "Spellings and nicknames: Rafid, Md Rafidul Islam, Rafidul Emon…",
+            placeholder: "Type and press Enter",
+          },
+          {
+            kind: "textarea",
+            name: "bio",
+            label: "One-line bio",
+            rows: 2,
+            help: "Who you are in one or two sentences. Used in your structured data (the facts behind a Google knowledge panel).",
+          },
+          {
+            kind: "image",
+            name: "photo",
+            label: "Photo for search results",
+            help: "A clear, square-ish headshot. Use the same photo as on LinkedIn and GitHub.",
+          },
+          {
+            kind: "tags",
+            name: "knows_about",
+            label: "Topics you're known for",
+            placeholder: "Type and press Enter",
+          },
+          {
+            kind: "lines",
+            name: "other_profiles",
+            label: "Other profiles about you",
+            rows: 4,
+            help: "One https:// link per line: your company's team page, Medium, dev.to, Stack Overflow, Credly… Social links from Contact details are included automatically. Each profile should link back to this site.",
+          },
+        ],
+      },
+      {
+        kind: "list",
+        name: "pages",
+        label: "Page titles and descriptions",
+        help: "What Google shows for each page. A page you remove here uses its built-in text.",
+        itemTitle: (p) => seoPageLabel(p.path),
+        blank: () => ({ path: SEO_PAGES[0].path, title: "", description: "", noindex: false }),
+        fields: [
+          {
+            kind: "select",
+            name: "path",
+            label: "Page",
+            options: SEO_PAGES.map((p) => ({ value: p.path, label: `${p.label} (${p.path})` })),
+          },
+          { kind: "text", name: "title", label: "Title" },
+          { kind: "textarea", name: "description", label: "Description", rows: 2 },
+          {
+            kind: "boolean",
+            name: "noindex",
+            label: "Hide from search engines",
+            help: "Adds a noindex tag and removes the page from the sitemap.",
+          },
+        ],
+      },
+      {
+        kind: "group",
+        name: "verification",
+        label: "Search engine verification",
+        fields: [
+          {
+            kind: "text",
+            name: "google",
+            label: "Google Search Console",
+            help: "Paste the code, or the whole <meta> tag, from Search Console → Settings → Ownership verification → HTML tag.",
+          },
+          {
+            kind: "text",
+            name: "bing",
+            label: "Bing Webmaster Tools",
+            help: "Bing also feeds ChatGPT search and Copilot. Paste the msvalidate.01 code or tag.",
+          },
+        ],
+      },
+      {
+        kind: "tags",
+        name: "keywords",
+        label: "Meta keywords",
+        help: "Google ignores this tag and Bing barely uses it. Titles, descriptions and content matter far more.",
+        placeholder: "Type and press Enter",
+      },
+    ],
+  },
 };
 
-export const SECTION_ORDER = ["projects", "skills", "services", "about", "contact", "info"] as const;
+export const SECTION_ORDER = ["projects", "skills", "services", "about", "contact", "info", "settings", "seo"] as const;

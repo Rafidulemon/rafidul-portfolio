@@ -15,9 +15,10 @@ const config: Config = {
     },
     // Loaded with next/font in app/layout.tsx, which sets these CSS variables.
     fontFamily: {
-      sans: ["var(--font-mplus)", "ui-sans-serif", "system-ui", "sans-serif"],
+      sans: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       mono: ["var(--font-fira-code)", "ui-monospace", "SFMono-Regular", "monospace"],
-      mplus_1p: ["var(--font-mplus)", "ui-sans-serif", "system-ui", "sans-serif"],
+      // Kept for existing `font-mplus_1p` classes; now the same body font.
+      mplus_1p: ["var(--font-body)", "ui-sans-serif", "system-ui", "sans-serif"],
       poppins: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
       fira_code: ["var(--font-fira-code)", "ui-monospace", "monospace"],
     },

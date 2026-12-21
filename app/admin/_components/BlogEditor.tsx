@@ -202,12 +202,12 @@ export default function BlogEditor({ postId }: { postId?: number }) {
   return (
     <div className="mx-auto max-w-7xl">
       {/* Top bar */}
-      <div className="sticky top-0 z-20 -mx-4 mb-6 border-b border-slate-200 bg-slate-50/90 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90 md:-mx-8 md:px-8">
+      <div className="sticky top-14 z-20 -mx-4 -mt-6 mb-6 border-b border-slate-200/80 bg-slate-50/85 px-4 py-3 backdrop-blur-xl dark:border-white/[0.06] dark:bg-[#07090d]/85 md:-mx-8 md:-mt-8 md:px-8">
         <div className="flex flex-wrap items-center gap-3">
           <Link href="/admin/blogs" className="text-sm text-slate-600 hover:text-cyan-700 dark:text-slate-400">
             ← Posts
           </Link>
-          <h1 className="min-w-0 flex-1 truncate text-lg font-bold text-slate-900 dark:text-white">
+          <h1 className="min-w-0 flex-1 truncate font-poppins text-lg font-semibold tracking-tight text-slate-900 dark:text-white">
             {postId ? "Edit post" : "New post"}
           </h1>
           <span
@@ -278,7 +278,7 @@ export default function BlogEditor({ postId }: { postId?: number }) {
 
           {/* Toolbar */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <div role="tablist" className="mr-2 flex rounded-lg border border-slate-300 p-0.5 dark:border-slate-700">
+            <div role="tablist" className="mr-2 flex rounded-lg border border-slate-300 p-0.5 dark:border-white/[0.12]">
               {(["write", "split", "preview"] as const).map((v) => (
                 <button
                   key={v}
@@ -304,7 +304,7 @@ export default function BlogEditor({ postId }: { postId?: number }) {
                   title={t.title}
                   aria-label={t.title}
                   onClick={() => apply(t)}
-                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-white/[0.12] dark:text-slate-200 dark:hover:bg-white/[0.06]"
                 >
                   {t.label}
                 </button>
@@ -314,14 +314,14 @@ export default function BlogEditor({ postId }: { postId?: number }) {
                 <button
                   type="button"
                   onClick={() => imgRef.current?.click()}
-                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-white/[0.12] dark:text-slate-200 dark:hover:bg-white/[0.06]"
                 >
                   🖼 Upload image
                 </button>
                 <button
                   type="button"
                   onClick={() => setLibrary(true)}
-                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  className="rounded-md border border-slate-300 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100 dark:border-white/[0.12] dark:text-slate-200 dark:hover:bg-white/[0.06]"
                 >
                   Library
                 </button>
@@ -352,7 +352,7 @@ export default function BlogEditor({ postId }: { postId?: number }) {
               />
             )}
             {hasPreview && (
-              <div className="min-h-[560px] overflow-auto rounded-lg border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+              <div className="min-h-[560px] overflow-auto rounded-lg border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0b0e14]">
                 <h2 className="mb-2 font-poppins text-3xl font-bold text-primary_dark dark:text-white">
                   {form.title || "Untitled"}
                 </h2>

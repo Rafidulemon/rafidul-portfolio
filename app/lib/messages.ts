@@ -1,3 +1,4 @@
+import { INTENTS } from "./ai/triage";
 import { ensureSchema, sql } from "./db";
 
 export type MessageStatus = "new" | "read" | "replied" | "archived";
@@ -54,19 +55,31 @@ export async function createMessage(m: {
   return rows[0].id as string;
 }
 
-export async function listMessages(opts: { status?: string; q?: string } = {}) {
+export async function listMessages(opts: { status?: string; q?: string; intent?: string } = {}) {
   await ensureSchema();
   const status = STATUSES.includes(opts.status as MessageStatus) ? (opts.status as string) : null;
   const q = opts.q?.trim() ? `%${opts.q.trim().replace(/[%_]/g, "")}%` : null;
+  // "leads" = anyone who might hire or pay: hiring, freelance and collaboration.
+  const intents =
+    opts.intent === "leads"
+      ? ["hiring", "freelance", "collaboration"]
+      : INTENTS.includes(opts.intent ?? "")
+        ? [opts.intent as string]
+        : null;
   const rows = await sql`select m.*, (select count(*) from message_replies r where r.message_id = m.id) as replies
     from messages m
     where (${status}::text is null or m.status = ${status})
+      and (${intents}::text[] is null or m.intent = any(${intents}::text[]))
       and (${q}::text is null or m.name ilike ${q} or m.email ilike ${q} or m.subject ilike ${q} or m.body ilike ${q})
     order by m.created_at desc limit 200`;
   const c = await sql`select status, count(*)::int n from messages group by status`;
   const counts: Record<string, number> = { new: 0, read: 0, replied: 0, archived: 0 };
   for (const r of c) counts[r.status as string] = r.n as number;
-  return { messages: rows.map(toMessage), counts };
+  // Unarchived messages per type, for the type filter.
+  const t = await sql`select intent, count(*)::int n from messages where status <> 'archived' group by intent`;
+  const intentCounts: Record<string, number> = {};
+  for (const r of t) intentCounts[r.intent as string] = r.n as number;
+  return { messages: rows.map(toMessage), counts, intentCounts };
 }
 
 export async function getMessage(id: string) {

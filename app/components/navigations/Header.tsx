@@ -25,7 +25,7 @@ import {
   MdWorkOutline,
 } from "react-icons/md";
 import SocialIcons from "../display/SocialIcons";
-import { openSearch } from "../ai/SearchPalette";
+import { openSearch } from "../ai/search-events";
 import { givenName, shortRole } from "@/app/lib/name";
 import type { ContactInfo } from "@/types/content";
 

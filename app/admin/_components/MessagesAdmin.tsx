@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Spinner from "@/app/components/display/Spinner";
-import { Button, api, cx, inputCls, useToasts } from "./ui";
+import { Button, FilterChips, PageHeader, api, cx, inputCls, useToasts } from "./ui";
 
 type Status = "new" | "read" | "replied" | "archived";
 type Msg = {
@@ -30,6 +30,19 @@ const TABS: { id: "all" | Status; label: string }[] = [
   { id: "archived", label: "Archived" },
 ];
 
+// Message types come from the AI triage when a message arrives. "leads" groups the ones that
+// could turn into work.
+const TYPES: { id: string; label: string }[] = [
+  { id: "all", label: "All types" },
+  { id: "leads", label: "Leads" },
+  { id: "hiring", label: "Hiring" },
+  { id: "freelance", label: "Freelance" },
+  { id: "collaboration", label: "Collaboration" },
+  { id: "question", label: "Questions" },
+  { id: "spam", label: "Spam" },
+];
+const LEAD_TYPES = ["hiring", "freelance", "collaboration"];
+
 const STATUS_STYLE: Record<Status, string> = {
   new: "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300",
   read: "bg-slate-500/15 text-slate-600 dark:text-slate-300",
@@ -55,6 +68,8 @@ function Pill({ status }: { status: Status }) {
 export default function MessagesAdmin() {
   const { push, view: toasts } = useToasts();
   const [tab, setTab] = useState<"all" | Status>("all");
+  const [kind, setKind] = useState("all");
+  const [kindCounts, setKindCounts] = useState<Record<string, number>>({});
   const [q, setQ] = useState("");
   const [list, setList] = useState<Msg[] | null>(null);
   const [counts, setCounts] = useState<Counts>({ new: 0, read: 0, replied: 0, archived: 0 });
@@ -68,15 +83,19 @@ export default function MessagesAdmin() {
   const load = useCallback(async () => {
     const params = new URLSearchParams();
     if (tab !== "all") params.set("status", tab);
+    if (kind !== "all") params.set("intent", kind);
     if (q.trim()) params.set("q", q.trim());
-    const res = await api<{ messages: Msg[]; counts: Counts }>(`/api/admin/messages?${params}`);
+    const res = await api<{ messages: Msg[]; counts: Counts; intentCounts?: Record<string, number> }>(
+      `/api/admin/messages?${params}`
+    );
     if (res.ok) {
       setList(res.data.messages);
       setCounts(res.data.counts);
+      setKindCounts(res.data.intentCounts ?? {});
       window.dispatchEvent(new CustomEvent("messages-unread", { detail: res.data.counts.new }));
       setError("");
     } else setError(res.data.error || "Could not load messages");
-  }, [tab, q]);
+  }, [tab, kind, q]);
 
   useEffect(() => {
     const t = setTimeout(load, q ? 250 : 0);
@@ -162,36 +181,32 @@ export default function MessagesAdmin() {
   return (
     <div className="mx-auto max-w-6xl">
       {toasts}
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Messages</h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400">
-          Messages from your contact form. Replies are sent by email and saved here.
-        </p>
-      </div>
+      <PageHeader
+        eyebrow="Overview"
+        title="Messages"
+        description="Contact-form messages and interview transcripts. The AI sorts each one by type; replies go out by email and are saved here."
+      />
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => setTab(t.id)}
-            className={cx(
-              "rounded-full border px-3 py-1 text-sm transition",
-              tab === t.id
-                ? "border-cyan-600 bg-cyan-600 text-white"
-                : "border-slate-300 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
-            )}
-          >
-            {t.label}
-            {t.id !== "all" && counts[t.id] > 0 && <span className="ml-1.5 opacity-80">{counts[t.id]}</span>}
-          </button>
-        ))}
-        <input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search name, email or text…"
-          aria-label="Search messages"
-          className={cx(inputCls, "ml-auto max-w-xs")}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <FilterChips label="Status" options={TABS} value={tab} onChange={setTab} counts={counts} />
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search name, email or text…"
+            aria-label="Search messages"
+            className={cx(inputCls, "ml-auto max-w-xs")}
+          />
+        </div>
+        <FilterChips
+          label="Type"
+          options={TYPES}
+          value={kind}
+          onChange={setKind}
+          counts={{
+            ...kindCounts,
+            leads: LEAD_TYPES.reduce((n, t) => n + (kindCounts[t] ?? 0), 0),
+          }}
         />
       </div>
 
@@ -199,20 +214,20 @@ export default function MessagesAdmin() {
 
       <div className="mt-4 grid gap-4 min-[1024px]:grid-cols-[360px_1fr]">
         {/* List */}
-        <div className={cx("overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/60", selected && "max-[1023px]:hidden")}>
+        <div className={cx("overflow-hidden rounded-2xl border border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-white/[0.03]", selected && "max-[1023px]:hidden")}>
           {list === null ? (
             <div className="flex justify-center p-8"><Spinner size="md" label="Loading messages…" showLabel /></div>
           ) : list.length === 0 ? (
             <p className="p-8 text-center text-sm text-slate-500">{q || tab !== "all" ? "No messages match." : "No messages yet. They'll show up here when someone uses your contact form."}</p>
           ) : (
-            <ul className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
+            <ul className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto dark:divide-white/[0.06]">
               {list.map((m) => (
                 <li key={m.id}>
                   <button
                     type="button"
                     onClick={() => open(m.id)}
                     className={cx(
-                      "block w-full px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800/60",
+                      "block w-full px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-white/[0.04]",
                       selected === m.id && "bg-cyan-50 dark:bg-cyan-950/30"
                     )}
                   >
@@ -238,11 +253,11 @@ export default function MessagesAdmin() {
         {/* Thread */}
         <div className={cx("min-w-0", !selected && "max-[1023px]:hidden")}>
           {!active ? (
-            <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-700">
+            <div className="flex min-h-[320px] items-center justify-center rounded-xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-white/[0.12]">
               {selected ? <Spinner size="md" label="Opening message…" showLabel /> : "Select a message to read and reply."}
             </div>
           ) : (
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/60">
+            <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm dark:border-white/[0.08] dark:bg-white/[0.03]">
               <button type="button" onClick={() => setSelected(null)} className="mb-3 text-sm text-cyan-700 hover:underline dark:text-cyan-300 min-[1024px]:hidden">
                 ← All messages
               </button>
@@ -266,13 +281,13 @@ export default function MessagesAdmin() {
               </div>
 
               {active.message.summary && (
-                <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 dark:bg-slate-800/60 dark:text-slate-300">
+                <p className="mt-3 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 dark:bg-white/[0.05] dark:text-slate-300">
                   <span className="font-semibold">AI summary:</span> {active.message.summary}
                 </p>
               )}
 
               <div className="mt-4 space-y-3">
-                <div className="max-w-[92%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-slate-100 p-4 text-sm text-slate-900 dark:bg-slate-800 dark:text-slate-100">
+                <div className="max-w-[92%] whitespace-pre-wrap break-words rounded-2xl rounded-tl-sm bg-slate-100 p-4 text-sm text-slate-900 dark:bg-white/[0.06] dark:text-slate-100">
                   {active.message.body}
                 </div>
                 {active.replies.map((r) => (
@@ -284,7 +299,7 @@ export default function MessagesAdmin() {
                 <div ref={threadEnd} />
               </div>
 
-              <div className="mt-5 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <div className="mt-5 border-t border-slate-200 pt-4 dark:border-white/[0.08]">
                 <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <label htmlFor="reply" className="text-sm font-medium text-slate-800 dark:text-slate-200">
                     Reply to {active.message.name}

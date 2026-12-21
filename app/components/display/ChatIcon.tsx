@@ -1,19 +1,34 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { MdAutoAwesome } from "react-icons/md";
-import ChatbotModal from "./ChatbotModal";
+import { prefetchWhenIdle } from "../ai/SearchLauncher";
+
+// The chat window (and its markdown, cards and data) is fetched once the browser is idle and
+// mounted on first open, so it isn't part of every page's initial load.
+import type { SiteSettings } from "@/types/content";
+
+const loadChat = () => import("./ChatbotModal");
+const ChatbotModal = dynamic(loadChat, { ssr: false });
 
 /** Open the chat from anywhere: window.dispatchEvent(new CustomEvent("open-chat", { detail: { prompt } })) */
 export const openChat = (prompt?: string) =>
   window.dispatchEvent(new CustomEvent("open-chat", { detail: { prompt } }));
 
-export default function ChatIcon() {
+export default function ChatIcon({ questions }: { questions: SiteSettings["chat_questions"] }) {
   const reduce = useReducedMotion();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
   const [hint, setHint] = useState(false);
+  const [chatMounted, setChatMounted] = useState(false);
+
+  useEffect(() => {
+    if (isModalOpen) setChatMounted(true);
+  }, [isModalOpen]);
+
+  useEffect(() => prefetchWhenIdle(loadChat, 5000), []);
 
   const toggleModal = useCallback(() => setIsModalOpen((prev) => !prev), []);
 
@@ -119,12 +134,15 @@ export default function ChatIcon() {
           </motion.div>
         )}
       </AnimatePresence>
-      <ChatbotModal
-        isOpen={isModalOpen}
-        onClose={toggleModal}
-        initialPrompt={pendingPrompt}
-        onPromptConsumed={clearPrompt}
-      />
+      {chatMounted && (
+        <ChatbotModal
+          isOpen={isModalOpen}
+          onClose={toggleModal}
+          initialPrompt={pendingPrompt}
+          onPromptConsumed={clearPrompt}
+          faq={questions}
+        />
+      )}
     </>
   );
 }

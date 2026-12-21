@@ -2,17 +2,19 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import type { AboutInfo, SkillInfo } from "@/types/content";
+import type { AboutInfo, SiteSettings, SkillInfo } from "@/types/content";
 import SmartImage from "../display/SmartImage";
 
-// Spoken languages (from the profile). Japanese matters for the Japanese client work.
-const LANGUAGES = [
-  { name: "Bengali", level: "Native" },
-  { name: "English", level: "Fluent, daily work language" },
-  { name: "Japanese", level: "Intermediate" },
-];
-
-export default function AboutSkills({ about, skills }: { about: AboutInfo; skills: SkillInfo[] }) {
+export default function AboutSkills({
+  about,
+  skills,
+  languages,
+}: {
+  about: AboutInfo;
+  skills: SkillInfo[];
+  /** Spoken languages (admin → Site settings). */
+  languages: SiteSettings["languages"];
+}) {
   const core = skills
     .filter((s) => s.proficiency === "advanced" || s.group === "ai" || s.group === "mobile")
     .sort((a, b) => b.years_of_experience - a.years_of_experience)
@@ -76,7 +78,7 @@ export default function AboutSkills({ about, skills }: { about: AboutInfo; skill
         >
           <h3 className="font-poppins text-lg font-semibold text-gray-900 dark:text-white">Languages</h3>
           <ul className="mt-4 space-y-3">
-            {LANGUAGES.map((l) => (
+            {languages.map((l) => (
               <li key={l.name} className="flex items-baseline justify-between gap-4 border-b border-black/5 pb-3 last:border-0 last:pb-0 dark:border-white/10">
                 <span className="font-medium text-gray-900 dark:text-white">{l.name}</span>
                 <span className="text-right text-sm text-gray-600 dark:text-gray-400">{l.level}</span>
