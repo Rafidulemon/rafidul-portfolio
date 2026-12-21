@@ -5,6 +5,8 @@ import ContactInfo from "../components/contact/ContactInfo";
 import Link from "next/link";
 import { MdArrowForward, MdWorkOutline } from "react-icons/md";
 import { getContent } from "../lib/content/store";
+import JsonLd from "../components/seo/JsonLd";
+import { breadcrumbs } from "../lib/schema";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageSeo("/contact");
@@ -15,6 +17,7 @@ const ContactPage = async () => {
 
   return (
     <div className="w-full">
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact" }])} />
       <section aria-labelledby="contact-heading" className="mx-auto mt-4 w-full max-w-6xl md:mt-10">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium uppercase tracking-widest text-cyan-700 dark:text-cyan-300">

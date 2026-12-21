@@ -8,7 +8,8 @@ import AboutAskAI from "../components/about/AboutAskAI";
 import ProjectsSection from "../components/projects/ProjectsSection";
 import { getContent } from "../lib/content/store";
 import { givenName } from "../lib/name";
-import { jsonLd, profilePage } from "../lib/schema";
+import { breadcrumbs, jsonLd, profilePage } from "../lib/schema";
+import JsonLd from "../components/seo/JsonLd";
 
 export function generateMetadata(): Promise<Metadata> {
   return pageSeo("/about");
@@ -38,6 +39,7 @@ const AboutPage = async () => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(profilePage("/about", `About ${about.name}`)) }}
       />
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about" }])} />
       <AboutHero about={about} contact={contact} stats={stats} />
       <AboutFacts about={about} contact={contact} />
       <AboutSkills about={about} skills={skills} languages={settings.languages} />

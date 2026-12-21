@@ -172,7 +172,7 @@ function ProjectCard({
       >
         <SmartImage
           src={project.src}
-          alt={`${project.project_title} screenshot`}
+          alt={screenshotAlt(project)}
           fill
           sizes={
             featured
@@ -290,6 +290,13 @@ function ProjectCard({
   );
 }
 
+/** "Screenshot of Raggie: an in-house GPT platform that lets a team chat with AI over…" */
+function screenshotAlt(p: ProjectInfo) {
+  const first = (p.project_details.split(/(?<=\.)\s/)[0] ?? "").replace(/\.$/, "");
+  const about = first.length > 100 ? `${first.slice(0, 99).trimEnd()}…` : first;
+  return about ? `Screenshot of ${p.project_title}: ${about}` : `Screenshot of ${p.project_title}`;
+}
+
 export default function ProjectsSection({
   projects: input,
   compact = false,
@@ -347,20 +354,20 @@ export default function ProjectsSection({
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-500" />
-          Portfolio
+          Software engineer portfolio
         </span>
         <Title
           id="projects-heading"
           className="mt-4 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl lg:text-5xl"
         >
-          Selected{" "}
+          Software engineering{" "}
           <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
-            work
+            projects
           </span>
         </Title>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-600 dark:text-gray-400 md:text-base">
-          Production SaaS platforms, AI products and personal builds. Open any
-          project, or ask the AI how it was made.
+          A portfolio of production SaaS platforms, AI products and personal builds. Open
+          any project, or ask the AI how it was made.
         </p>
       </motion.div>
 

@@ -11,7 +11,7 @@ import { getPublicBlogs, isLegacyId, legacyById } from "@/app/lib/blog/store";
 import { loadPost, relatedPosts } from "@/app/lib/blog/post";
 import { getContent } from "@/app/lib/content/store";
 import { shortRole } from "@/app/lib/name";
-import { blogPosting, jsonLd } from "@/app/lib/schema";
+import { blogPosting, breadcrumbs, jsonLd } from "@/app/lib/schema";
 import { SITE_NAME } from "@/app/lib/site";
 
 type Params = { params: { slug: string } };
@@ -90,6 +90,17 @@ export default async function BlogPage({ params }: Params) {
   return (
     <article className="w-full py-6 md:px-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(blogPosting(post)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            breadcrumbs([
+              { name: "Blog", path: "/blogs" },
+              { name: post.title, path: `/blogs/${post.slug}` },
+            ])
+          ),
+        }}
+      />
       <div className="w-full md:w-[80%] lg:w-[60%] xl:w-[50%] mx-auto">
         <h1 className="dark:text-white text-primary_dark font-poppins text-[clamp(1.75rem,4vw+0.5rem,2.75rem)] leading-tight font-bold mb-4 md:mb-6 text-balance">
           {post.title}
