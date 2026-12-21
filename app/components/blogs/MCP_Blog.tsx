@@ -5,9 +5,9 @@ import React from "react";
 const MCP_Blog = () => {
   return (
     <div className="text-gray-800 dark:text-gray-300 max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 leading-relaxed">
-      <h1 className="text-2xl sm:text-3xl font-bold mb-4">
+      <p className="text-xl sm:text-2xl font-semibold mb-4">
         Model Context Protocol (MCP) — A Beginner-Friendly Guide
-      </h1>
+      </p>
 
       <p className="mb-4 text-base sm:text-lg">
         The <strong>Model Context Protocol (MCP)</strong> is an open-source standard developed by Anthropic that enables Large Language Models (LLMs) like Claude, ChatGPT, Gemini, and others to communicate with external tools, data sources, and services. You can think of MCP as the <strong>&apos;USB-C of AI agents&apos;</strong> — a universal connector between models and the world.

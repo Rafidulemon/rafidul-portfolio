@@ -103,7 +103,7 @@ export default Header;
         dynamic theme switcher using Next.js App Router while ensuring the theme
         persists even after the user refreshes the page or revisits the app.
       </p>
-      <h3 className="text-xl font-semibold mt-6">Understanding the Basics</h3>
+      <h2 className="text-xl font-semibold mt-6">Understanding the Basics</h2>
       <p className="mt-2">
         Next.js is a powerful React framework that allows developers to build
         scalable and optimized web applications. One of the cool features you
@@ -111,9 +111,9 @@ export default Header;
         that lets users switch between a light and dark mode, which has become a
         standard in modern web development.
       </p>
-      <h3 className="text-xl font-semibold mt-6">
+      <h2 className="text-xl font-semibold mt-6">
         Why Theme Persistence Matters
-      </h3>
+      </h2>
       <p className="mt-2">
         When building an app with theme switching, it&apos;s important to
         maintain the theme state between sessions. This ensures a smooth user
@@ -122,9 +122,9 @@ export default Header;
         store the user&apos;s theme preference, making it persist even after the
         app is reloaded.
       </p>
-      <h3 className="text-xl font-semibold mt-6">
+      <h2 className="text-xl font-semibold mt-6">
         Steps to Implement Theme Switching in Next.js
-      </h3>
+      </h2>
       <ol className="mt-2 list-decimal pl-6">
         <li className="mt-2">
           Set up a Next.js project and install necessary packages.
@@ -137,9 +137,9 @@ export default Header;
           reloads.
         </li>
       </ol>
-      <h3 className="text-xl font-semibold mt-6">
+      <h2 className="text-xl font-semibold mt-6">
         Code Example: Switching Theme in Next.js
-      </h3>
+      </h2>
       <p className="mt-2">
         Here&apos;s a simple implementation of a theme switcher in Next.js using
         React Context and localStorage.

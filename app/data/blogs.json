@@ -1,201 +1,201 @@
 [
   {
     "id": "1",
+    "slug": "nextjs-app-router-translation-next-intl",
     "title": "Next.js App Router and Translation with next-intl",
     "date": "25 January, 2025",
     "description": "NextJsIntlDescription",
-    "description_summary":
-      "Learn how to set up Next.js App Router with next-intl for seamless translation and internationalization.",
+    "description_summary": "Step-by-step guide to translating a Next.js App Router app with next-intl: config, i18n setup, middleware, localized navigation and a language switch.",
     "image": "portfolio/images/blogs/next-intl.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "2",
+    "slug": "nextjs-app-router-theme-switching",
     "title": "Next.js App Router Theme Change",
     "date": "25 January, 2025",
     "description": "NextAppRouterThemeChangeDescription",
-    "description_summary":
-      "This guide explains how to implement theme switching in a Next.js app with persistence.",
+    "description_summary": "Add a dark and light theme switch to a Next.js App Router app with next-themes and Tailwind CSS, with each visitor's choice remembered between visits.",
     "image": "portfolio/images/blogs/next_theme.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "3",
+    "slug": "why-choose-nextjs",
     "title": "Why Choose Next.js for Your Web Projects?",
     "date": "25 January, 2025",
     "description": "NextJsBlogDescription",
-    "description_summary":
-      "Next.js offers SSR, SSG, and more to build fast, scalable applications. Here's why it’s the best choice.",
+    "description_summary": "Why Next.js suits modern web projects: its key features, server rendering and static generation, and how the App Router compares to the Pages Router.",
     "image": "portfolio/images/blogs/next.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "4",
+    "slug": "trpc-advantages",
     "title": "Understanding tRPC and Its Advantages",
     "date": "25 January, 2025",
     "description": "TrpcBlogDescription",
-    "description_summary":
-      "Discover the advantages of tRPC and how it improves API development by providing type-safety.",
+    "description_summary": "What tRPC is, why end-to-end type safety makes API work faster and safer, and how to set it up in a Next.js app, step by step with a working example.",
     "image": "portfolio/images/blogs/trpc.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "5",
+    "slug": "future-of-ai-trends-predictions",
     "title": "The Future of AI: Trends and Predictions",
     "date": "25 January, 2025",
     "description": "FutureAiBlogDescription",
-    "description_summary":
-      "Explore the trends and predictions shaping the future of Artificial Intelligence.",
+    "description_summary": "Explore the trends and predictions shaping the future of Artificial Intelligence.",
     "image": "portfolio/images/blogs/future_of_ai.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "6",
+    "slug": "rise-of-claude-ai-assistant",
     "title": "The Rise of Claude: A New Era in AI Assistants",
     "date": "25 January, 2025",
     "description": "ClaudeAiBlogDescription",
-    "description_summary":
-      "Claude represents the next level of AI assistants, pushing the boundaries of human-computer interaction.",
+    "description_summary": "Claude represents the next level of AI assistants, pushing the boundaries of human-computer interaction.",
     "image": "portfolio/images/blogs/claude_ai.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "7",
+    "slug": "chatgpt-premium-features-benefits",
     "title": "The Importance of ChatGPT Premium: Features and Benefits",
     "date": "25 January, 2025",
     "description": "ChatGptPremiumBlogDescription",
-    "description_summary":
-      "Explore the exclusive features and advantages of upgrading to ChatGPT Premium.",
+    "description_summary": "Explore the exclusive features and advantages of upgrading to ChatGPT Premium.",
     "image": "portfolio/images/blogs/chatgpt_premium.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "8",
+    "slug": "exploring-the-metaverse",
     "title": "Exploring the Metaverse: What the Future Holds",
     "date": "25 January, 2025",
     "description": "MetaverseBlogDescription",
-    "description_summary":
-      "The Metaverse is revolutionizing digital interaction. Here's what the future holds.",
+    "description_summary": "The Metaverse is revolutionizing digital interaction. Here's what the future holds.",
     "image": "portfolio/images/blogs/metaverse.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "9",
+    "slug": "future-of-cryptocurrency",
     "title": "The Future of Cryptocurrency: Opportunities and Risks",
     "date": "25 January, 2025",
     "description": "CryptoFutureDescription",
-    "description_summary":
-      "Cryptocurrency is rapidly changing the finance industry. Explore its future potential and risks.",
+    "description_summary": "Cryptocurrency is rapidly changing the finance industry. Explore its future potential and risks.",
     "image": "portfolio/images/blogs/crypto_future.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "10",
+    "slug": "ai-digital-marketing",
     "title": "Future of Digital Marketing: The AI Revolution",
     "date": "25 January, 2025",
     "description": "DigitalMarketingAIDescription",
-    "description_summary":
-      "AI is changing digital marketing forever. Learn how marketers can stay ahead in the age of automation.",
+    "description_summary": "AI is changing digital marketing forever. Learn how marketers can stay ahead in the age of automation.",
     "image": "portfolio/images/blogs/digital_marketing_ai.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "11",
+    "slug": "ui-ux-design-principles",
     "title": "UI/UX Principles Every Designer Should Know",
     "date": "25 January, 2025",
     "description": "UIUXPrinciplesDescription",
-    "description_summary":
-      "Master the core principles of UI/UX design for creating seamless and engaging web experiences.",
+    "description_summary": "The UI/UX principles behind usable interfaces: usability, accessibility, responsive design, consistency, visual hierarchy, feedback and white space.",
     "image": "portfolio/images/blogs/ui_ux.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "12",
+    "slug": "software-entrepreneurship-guide",
     "title": "Entrepreneurship in the Software Field: A Guide",
     "date": "25 January, 2025",
     "description": "SoftwareEntrepreneurshipDescription",
-    "description_summary":
-      "Software entrepreneurship offers huge potential. Learn how to succeed in this competitive field.",
+    "description_summary": "Software entrepreneurship offers huge potential. Learn how to succeed in this competitive field.",
     "image": "portfolio/images/blogs/software_entrepreneurship.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "13",
+    "slug": "tech-business-ideas-bangladesh",
     "title": "New Business Ideas in Bangladesh: Opportunities in Tech",
     "date": "25 January, 2025",
     "description": "BangladeshTechBusinessDescription",
-    "description_summary":
-      "Bangladesh is a hotbed for tech startups. Discover new business opportunities in the growing tech market.",
+    "description_summary": "Bangladesh is a hotbed for tech startups. Discover new business opportunities in the growing tech market.",
     "image": "portfolio/images/blogs/bangladesh_tech.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "14",
+    "slug": "deepseek-ai-llm",
     "title": "DeepSeek AI: The New Rising LLM",
     "date": "29 January, 2025",
     "description": "DeepSeekBlogDescription",
-    "description_summary":
-      "DeepSeek AI is an emerging large language model that challenges ChatGPT. Explore its capabilities, differences, and limitations.",
+    "description_summary": "DeepSeek AI is an emerging large language model that challenges ChatGPT. Explore its capabilities, differences, and limitations.",
     "image": "portfolio/images/blogs/deepseek.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "15",
+    "slug": "javascript-dom-guide",
     "title": "JavaScript DOM (Document Object Model)",
     "date": "19 June, 2025",
     "description": "JS_DOM_Blog",
-    "description_summary":
-      "An easy-to-understand guide explaining the JavaScript DOM, how to access and manipulate HTML elements, handle events, and build interactive web pages.",
+    "description_summary": "An easy-to-understand guide explaining the JavaScript DOM, how to access and manipulate HTML elements, handle events, and build interactive web pages.",
     "image": "portfolio/images/blogs/js_dom.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "16",
+    "slug": "model-context-protocol-mcp",
     "title": "Model Context Protocol (MCP)",
     "date": "20 June, 2025",
     "description": "MCP_Blog",
-    "description_summary":
-      "An in-depth beginner-friendly guide to Model Context Protocol (MCP), the open standard that enables LLMs to interact with external tools, APIs, and context dynamically using a unified JSON-RPC format.",
+    "description_summary": "A beginner-friendly guide to the Model Context Protocol (MCP), the open standard that lets LLMs use external tools, APIs and data through one format.",
     "image": "portfolio/images/blogs/mcp_protocol.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "17",
+    "slug": "openai-codex",
     "title": "OpenAI Codex: The AI That Codes with You",
-    "date": "31 September, 2025",
+    "date": "30 September, 2025",
     "description": "OpenAiCodex",
-    "description_summary":
-      "OpenAI Codex empowers developers with AI-assisted coding, smart autocomplete, and automated code reviews directly in VS Code and GitHub Actions.",
+    "description_summary": "OpenAI Codex empowers developers with AI-assisted coding, smart autocomplete, and automated code reviews directly in VS Code and GitHub Actions.",
     "image": "portfolio/images/blogs/codex.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "18",
+    "slug": "generative-ai-guide",
     "title": "Generative AI — A Complete, Friendly Guide for Everyone",
     "date": "05 November, 2025",
     "description": "GenerativeAI",
-    "description_summary":
-      "Learn what Generative AI is, how it works under the hood, where it’s useful, and how to build with it today.",
+    "description_summary": "Learn what Generative AI is, how it works under the hood, where it’s useful, and how to build with it today.",
     "image": "portfolio/images/blogs/generativeAi.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "19",
+    "slug": "vibe-coding-future-of-web-developers",
     "title": "Vibe Coding and the Future of Web Developers",
     "date": "15 November, 2025",
     "description": "VibeCoding",
-    "description_summary":
-      "How conversational, AI-assisted workflows are transforming the way we build for the web — and what it means for developers.",
+    "description_summary": "How conversational, AI-assisted workflows are transforming the way we build for the web — and what it means for developers.",
     "image": "portfolio/images/blogs/vibecoding.jpg",
     "author": "Md. Rafidul Islam"
   },
   {
     "id": "20",
+    "slug": "openclaw-ai-agent",
     "title": "OpenClaw: The AI That Actually Does Things",
     "date": "09 February, 2026",
     "description": "OpenClawBlog",
-    "description_summary":
-      "From Clawdbot → MoltBot → OpenClaw — A new era of autonomous personal AI assistants",
+    "description_summary": "What OpenClaw (formerly Clawdbot and MoltBot) is, how its agents, skills and permissions work, and how to install, configure and run it safely.",
     "image": "portfolio/images/blogs/openClaw.png",
     "author": "Md. Rafidul Islam"
   }

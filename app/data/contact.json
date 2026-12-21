@@ -1,16 +1,20 @@
 {
   "full_name": "Md. Rafidul Islam",
-  "title": "Software Engineer & Product-Focused Full-Stack Developer",
-  "location": "Mohammodpur, Dhaka, Bangladesh (originally from Debidwar, Cumilla)",
-  "time_zone": "GMT+6 (Bangladesh Standard Time)",
+  "title": "Full-Stack Software Engineer · Next.js, React Native & AI",
+  "location": "Mohammadpur, Dhaka, Bangladesh (originally from Debidwar, Cumilla)",
+  "time_zone": "UTC+6 (Bangladesh Standard Time)",
   "email": "rafidulemon@gmail.com",
   "phone_primary": "+8801990497796",
   "phone_secondary": "+8801850700054",
-  "portfolio_url": "https://rafidul-portfolio.vercel.app",
+  "portfolio_url": "https://rafidulemon.vercel.app",
   "availability": "Open to full-time roles, high-impact freelance projects, and remote collaborations.",
-  "preferred_contact_methods": ["email", "phone", "portfolio contact form"],
+  "preferred_contact_methods": [
+    "email",
+    "phone",
+    "portfolio contact form"
+  ],
   "response_time": "Typically replies within 24 hours on business days and faster for priority project inquiries.",
-  "office_hours": "Weekdays 09:00–18:00 BST with flexibility for international teams.",
+  "office_hours": "Weekdays 09:00–18:00 UTC+6 (Dhaka time), with flexibility for international teams.",
   "socials": [
     {
       "platform": "LinkedIn",

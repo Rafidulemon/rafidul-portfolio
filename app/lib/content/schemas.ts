@@ -29,12 +29,12 @@ const skill = z.object({
   details: str(500),
   years_of_experience: z.number().min(0).max(60),
   percentage: z.number().min(0).max(100),
-  group: z.enum(["languages", "frontend", "backend", "tools"]),
+  group: z.enum(["languages", "frontend", "backend", "mobile", "ai", "tools"]),
 });
 
 const service = z.object({
   id: z.number().int().positive(),
-  iconKey: z.enum(["web", "mobile", "design", "ai", "saas", "api", "ab", "performance", "consulting"]),
+  iconKey: z.enum(["web", "mobile", "design", "ai", "saas", "api", "ab", "performance", "seo", "geo", "extension", "shopify", "consulting"]),
   featured: z.boolean(),
   service_title: req(100),
   tagline: str(200),
@@ -53,6 +53,7 @@ const project = z.object({
   project_details: str(1000),
   github_link: link.optional(),
   live_link: link.optional(),
+  access_note: str(120).optional(),
   stack: tags(20),
 });
 
@@ -79,7 +80,8 @@ const about = z.object({
   name: req(100),
   summary: str(1500),
   skills_summary: str(1500),
-  skill_bars: z.array(z.object({ label: req(80), level: z.number().min(0).max(100) })).max(8),
+  // No longer shown on the site; still accepted so older saved data stays valid.
+  skill_bars: z.array(z.object({ label: req(80), level: z.number().min(0).max(100) })).max(8).optional(),
   personal: z.object({
     occupation: str(100),
     date_of_birth: str(40),
@@ -97,6 +99,7 @@ const about = z.object({
         url: link.optional(),
         period: str(80),
         note: str(200).optional(),
+        highlights: z.array(req(300)).max(6).optional(),
       })
     )
     .max(25),

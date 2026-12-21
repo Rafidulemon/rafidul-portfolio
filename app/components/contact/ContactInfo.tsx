@@ -25,7 +25,7 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       title={`Copy ${label}`}
       className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-cyan-500/10 hover:text-cyan-600 dark:text-gray-400"
     >
-      {copied ? <MdCheck className="text-emerald-500" /> : <MdContentCopy />}
+      {copied ? <MdCheck className="text-teal-500" /> : <MdContentCopy />}
     </button>
   );
 }
@@ -71,14 +71,14 @@ export default function ContactInfo({ contact }: { contact: ContactData }) {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-start gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4"
+          className="flex items-start gap-3 rounded-2xl border border-teal-500/30 bg-teal-500/10 p-4"
         >
           <span className="relative mt-1.5 flex h-2.5 w-2.5 shrink-0">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-400 opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-teal-500" />
           </span>
           <div>
-            <div className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">Currently available</div>
+            <div className="text-sm font-semibold text-teal-800 dark:text-teal-300">Currently available</div>
             <p className="text-sm text-gray-700 dark:text-gray-300">{contact.availability}</p>
           </div>
         </motion.div>

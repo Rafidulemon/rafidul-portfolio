@@ -1,8 +1,9 @@
 type Props = {
     text: string;
+    /** Render as a heading (e.g. "h2") instead of a span, for real document structure. */
+    as?: "span" | "h2" | "h3" | "p";
     isTitleVisible?: boolean;
     className?: string;
-    isNosifer?: boolean;
     isPoppins?: boolean;
     isCode?: boolean;
     isBold?: boolean;
@@ -14,9 +15,9 @@ type Props = {
   export const Text = (props: Props) => {
     const {
       text,
+      as: Tag = "span",
       isTitleVisible = false,
       className,
-      isNosifer = false,
       isPoppins = false,
       isCode = false,
       isBold = false,
@@ -25,9 +26,9 @@ type Props = {
       onClick,
     } = props;
     return (
-      <span
+      <Tag
         className={`whitespace-normal  ${className} ${
-            isNosifer ? "font-nosifer" : isPoppins ? "font-poppins" : isCode ? "font-fira_code" : "font-mplus_1p"
+            isPoppins ? "font-poppins" : isCode ? "font-fira_code" : "font-mplus_1p"
           } ${
           isBold && "font-bold"
         }`}
@@ -43,7 +44,7 @@ type Props = {
             className="pl-2 text-cast md:text-[14px] lg:text-[18px] xl:text-[22px]"
           />
         )}
-      </span>
+      </Tag>
     );
   };
   

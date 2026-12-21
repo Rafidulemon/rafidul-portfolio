@@ -1,71 +1,31 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { animate, motion, useInView, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
 import type { AboutInfo, SkillInfo } from "@/types/content";
 import SmartImage from "../display/SmartImage";
 
-function Meter({ label, level, index }: { label: string; level: number; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = useReducedMotion();
-  const [shown, setShown] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduce) {
-      setShown(level);
-      return;
-    }
-    const controls = animate(0, level, {
-      duration: 1.1,
-      delay: index * 0.12,
-      ease: "easeOut",
-      onUpdate: (v) => setShown(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, level, index, reduce]);
-
-  return (
-    <div ref={ref}>
-      <div className="mb-1.5 flex items-baseline justify-between">
-        <span className="text-sm font-medium text-gray-900 dark:text-white">{label}</span>
-        <span className="font-poppins text-sm font-semibold text-cyan-600 dark:text-cyan-300">{shown}%</span>
-      </div>
-      <div
-        className="h-2.5 overflow-hidden rounded-full bg-black/10 dark:bg-white/10"
-        role="progressbar"
-        aria-label={label}
-        aria-valuenow={level}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
-        <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400"
-          initial={{ width: reduce ? `${level}%` : 0 }}
-          animate={inView ? { width: `${level}%` } : undefined}
-          transition={{ duration: 1.1, delay: index * 0.12, ease: "easeOut" }}
-        />
-      </div>
-    </div>
-  );
-}
+// Spoken languages (from the profile). Japanese matters for the Japanese client work.
+const LANGUAGES = [
+  { name: "Bengali", level: "Native" },
+  { name: "English", level: "Fluent, daily work language" },
+  { name: "Japanese", level: "Intermediate" },
+];
 
 export default function AboutSkills({ about, skills }: { about: AboutInfo; skills: SkillInfo[] }) {
   const core = skills
-    .filter((s) => s.proficiency === "advanced")
+    .filter((s) => s.proficiency === "advanced" || s.group === "ai" || s.group === "mobile")
     .sort((a, b) => b.years_of_experience - a.years_of_experience)
-    .slice(0, 10);
+    .slice(0, 12);
 
   return (
     <section aria-labelledby="skills-about-heading" className="mx-auto mt-20 w-full max-w-6xl">
-      <div className="grid gap-10 md:grid-cols-2 md:items-center">
+      <div className="grid gap-10 md:grid-cols-[3fr_2fr] md:items-start">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.55 }}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px 20% 0px" }}
+          transition={{ duration: 0.4 }}
         >
           <span className="text-xs font-medium uppercase tracking-widest text-cyan-700 dark:text-cyan-300">
             What I do
@@ -74,12 +34,12 @@ export default function AboutSkills({ about, skills }: { about: AboutInfo; skill
             id="skills-about-heading"
             className="mt-2 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl"
           >
-            My professional{" "}
-            <span className="bg-gradient-to-r from-cyan-500 to-emerald-400 bg-clip-text text-transparent">
-              skills
+            How I{" "}
+            <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
+              work
             </span>
           </h2>
-          <p className="mt-4 leading-relaxed text-gray-700 dark:text-gray-300">{about.skills_summary}</p>
+          <p className="mt-4 text-pretty leading-relaxed text-gray-700 dark:text-gray-300">{about.skills_summary}</p>
 
           {core.length > 0 && (
             <div className="mt-6">
@@ -101,22 +61,28 @@ export default function AboutSkills({ about, skills }: { about: AboutInfo; skill
                 href="/#skills-heading"
                 className="mt-3 inline-block text-sm text-cyan-700 hover:underline dark:text-cyan-300"
               >
-                See all skills →
+                See the full stack →
               </Link>
             </div>
           )}
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
-          className="space-y-6 rounded-3xl border border-black/10 bg-white/70 p-6 backdrop-blur dark:border-white/10 dark:bg-white/[0.04] md:p-8"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px 20% 0px" }}
+          transition={{ duration: 0.4, delay: 0.05 }}
+          className="rounded-3xl border border-black/10 bg-white/70 p-6 backdrop-blur dark:border-white/10 dark:bg-white/[0.04] md:p-8"
         >
-          {about.skill_bars.map((bar, i) => (
-            <Meter key={bar.label} label={bar.label} level={bar.level} index={i} />
-          ))}
+          <h3 className="font-poppins text-lg font-semibold text-gray-900 dark:text-white">Languages</h3>
+          <ul className="mt-4 space-y-3">
+            {LANGUAGES.map((l) => (
+              <li key={l.name} className="flex items-baseline justify-between gap-4 border-b border-black/5 pb-3 last:border-0 last:pb-0 dark:border-white/10">
+                <span className="font-medium text-gray-900 dark:text-white">{l.name}</span>
+                <span className="text-right text-sm text-gray-600 dark:text-gray-400">{l.level}</span>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </section>

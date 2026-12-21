@@ -1,51 +1,54 @@
 "use client";
 import { useState } from "react";
 import BlogCard from "../cards/BlogCard";
-import Button from "../display/Button";
 import PageTitle from "../typography/PageTitle";
 import type { PublicBlog } from "@/app/lib/blog/store";
 
+/**
+ * Every post is rendered in the HTML (no "Load more"), so crawlers can follow a link to each
+ * one. Search only filters what's already on the page.
+ */
 const BlogsList = ({ blogs }: { blogs: PublicBlog[] }) => {
-  const [visibleBlogs, setVisibleBlogs] = useState(5);
   const [searchTerm, setSearchTerm] = useState("");
-  const blogData = blogs;
+  const q = searchTerm.trim().toLowerCase();
 
-  const loadMoreBlogs = () => {
-    setVisibleBlogs((prev) => prev + 5);
-  };
-
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchTerm(e.target.value.toLowerCase());
-  };
-
-  const filteredBlogs = blogData
-    .filter((blog) => {
-      const titleMatch = blog.title.toLowerCase().includes(searchTerm);
-      const descriptionMatch = blog.description_summary
-        .toLowerCase()
-        .includes(searchTerm);
-      return titleMatch || descriptionMatch;
-    })
+  const filteredBlogs = blogs
+    .filter(
+      (blog) =>
+        !q ||
+        blog.title.toLowerCase().includes(q) ||
+        blog.description_summary.toLowerCase().includes(q) ||
+        blog.tags.some((t) => t.toLowerCase().includes(q))
+    )
     .sort((a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime()); // newest first
 
   return (
     <div className="w-full">
-      <PageTitle name="BLOGS" />
-      <div className="my-4 w-full flex flex-row justify-end">
+      <PageTitle
+        eyebrow="Writing"
+        name="Blog &"
+        highlight="articles"
+        description="Notes on Next.js, AI and building software products."
+      />
+      <div className="my-4 flex w-full flex-row items-center justify-between gap-4">
+        <p className="text-sm text-gray-600 dark:text-gray-400" aria-live="polite">
+          {q ? `${filteredBlogs.length} of ${blogs.length} posts` : `${blogs.length} posts`}
+        </p>
         <input
-          type="text"
-          placeholder="Search blogs..."
+          type="search"
+          aria-label="Search blog posts"
+          placeholder="Search posts…"
           value={searchTerm}
-          onChange={handleSearchChange}
-          className="w-full md:w-[300px] dark:text-white text-black bg-white dark:bg-black border rounded-lg px-3 py-2 text-[12px] md:text-[16px] focus:outline-none focus:border-cyan-900 border-primary"
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full rounded-lg border border-primary bg-white px-3 py-2 text-[12px] text-black focus:border-cyan-900 focus:outline-none dark:bg-black dark:text-white md:w-[300px] md:text-[16px]"
         />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6 md:mt-16 md:mb-4">
-        {filteredBlogs.slice(0, visibleBlogs).map((blog) => (
+      <div className="mt-6 grid grid-cols-1 gap-8 md:mb-4 md:mt-10 md:grid-cols-2 min-[1100px]:grid-cols-3">
+        {filteredBlogs.map((blog) => (
           <BlogCard
             key={blog.id}
-            id={blog.id}
+            slug={blog.slug}
             title={blog.title}
             description_summary={blog.description_summary}
             date={blog.date}
@@ -54,12 +57,8 @@ const BlogsList = ({ blogs }: { blogs: PublicBlog[] }) => {
           />
         ))}
       </div>
-      {visibleBlogs < filteredBlogs.length && (
-        <div className="w-full flex flex-row items-center justify-center">
-          <Button theme="primary" className="mt-4" onClick={loadMoreBlogs}>
-            Load More
-          </Button>
-        </div>
+      {filteredBlogs.length === 0 && (
+        <p className="mt-10 text-center text-gray-600 dark:text-gray-400">No posts match “{searchTerm}”.</p>
       )}
     </div>
   );

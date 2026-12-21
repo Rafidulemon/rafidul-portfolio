@@ -13,15 +13,13 @@ const config: Config = {
       lg: "1440px",
       xl: "1920px",
     },
+    // Loaded with next/font in app/layout.tsx, which sets these CSS variables.
     fontFamily: {
-      roboto: ["Roboto", "sans-serif"],
-      montserrat: '"Montserrat Alternates", sans-serif',
-      plaster: '"Plaster", cursive',
-      mplus_1p: '"M PLUS 1p", sans-serif',
-      notable: '"Notable", sans-serif',
-      nosifer: '"Nosifer Caps"',
-      poppins: '"Poppins", sans-serif',
-      fira_code: '"Fira Code", monospace',
+      sans: ["var(--font-mplus)", "ui-sans-serif", "system-ui", "sans-serif"],
+      mono: ["var(--font-fira-code)", "ui-monospace", "SFMono-Regular", "monospace"],
+      mplus_1p: ["var(--font-mplus)", "ui-sans-serif", "system-ui", "sans-serif"],
+      poppins: ["var(--font-poppins)", "ui-sans-serif", "system-ui", "sans-serif"],
+      fira_code: ["var(--font-fira-code)", "ui-monospace", "monospace"],
     },
     extend: {
       backgroundImage: {

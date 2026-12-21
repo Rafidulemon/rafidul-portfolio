@@ -77,7 +77,9 @@ export function buildKnowledge(src: Sources): Knowledge {
       id: String(p.id),
       kind: "project" as const,
       title: p.project_title,
-      text: `${p.project_title} [${p.category}/${p.type}]: ${p.project_details} Stack: ${(p.stack ?? []).join(", ")}.`,
+      text: `${p.project_title} [${p.category}/${p.type}]: ${p.project_details} Stack: ${(p.stack ?? []).join(", ")}.${
+        p.access_note ? ` No public link: ${p.access_note}.` : ""
+      }`,
       href: p.live_link || p.github_link || "/projects",
       summary: p.project_details,
       meta: (p.stack ?? []).slice(0, 4).join(" · "),
@@ -88,7 +90,7 @@ export function buildKnowledge(src: Sources): Knowledge {
       kind: "blog" as const,
       title: b.title,
       text: `${b.title} (${b.date}): ${b.description_summary}`,
-      href: `/blogs/${b.id}`,
+      href: `/blogs/${b.slug}`,
       summary: b.description_summary,
       meta: b.date,
     })),

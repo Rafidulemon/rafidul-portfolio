@@ -17,6 +17,7 @@ const EXPLORE = [
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/blogs", label: "Blogs" },
+  { href: "/hire", label: "Interview me" },
   { href: "/match", label: "AI Job Match" },
   { href: "/contact", label: "Contact" },
 ];
@@ -49,18 +50,18 @@ function Footer({ contact }: { contact: ContactInfo }) {
 
   return (
     <>
-    <footer className="relative mt-20 overflow-hidden border-t border-black/10 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-[#080d18]/80">
+    <footer className="relative mt-20 overflow-hidden border-t border-black/10 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-[#030408]/85">
       {/* Animated accent line */}
       <motion.div
         aria-hidden
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: true, margin: "0px 0px 20% 0px" }}
         transition={{ duration: 1.2, ease: "easeOut" }}
         className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-transparent via-cyan-400 to-transparent"
       />
       <div aria-hidden className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl" />
-      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-teal-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-6 pb-8 pt-14 md:px-10">
         {/* CTA strip (not needed on the contact page itself) */}
@@ -69,8 +70,8 @@ function Footer({ contact }: { contact: ContactInfo }) {
             variants={fade}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true, amount: 0.4 }}
-            className="mb-14 flex flex-col items-start justify-between gap-5 rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-emerald-500/15 p-7 md:flex-row md:items-center md:p-9"
+            viewport={{ once: true, margin: "0px 0px 20% 0px" }}
+            className="mb-14 flex flex-col items-start justify-between gap-5 rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-teal-500/15 p-7 md:flex-row md:items-center md:p-9"
           >
             <div>
               <h2 className="font-poppins text-2xl font-bold text-gray-900 dark:text-white md:text-3xl">
@@ -102,7 +103,7 @@ function Footer({ contact }: { contact: ContactInfo }) {
         <motion.div
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, margin: "0px 0px 20% 0px" }}
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
           className="grid gap-10 md:grid-cols-2 min-[1024px]:grid-cols-[1.4fr_1fr_1.2fr]"
         >
@@ -110,7 +111,7 @@ function Footer({ contact }: { contact: ContactInfo }) {
           <motion.div variants={fade}>
             <Link href="/" className="group inline-flex items-center gap-3" aria-label="Home">
               <span className="relative h-11 w-11">
-                <span aria-hidden className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400 opacity-80" />
+                <span aria-hidden className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-teal-400 opacity-80" />
                 <span className="relative block h-full w-full overflow-hidden rounded-full border-2 border-white bg-slate-900 dark:border-slate-900">
                   <SmartImage src="portfolio/images/hero-image.png" alt="" width={88} height={88} className="h-full w-full object-cover" />
                 </span>

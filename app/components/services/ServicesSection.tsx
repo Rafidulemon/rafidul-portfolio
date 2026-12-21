@@ -10,84 +10,42 @@ import {
   MdDesignServices,
   MdDns,
   MdExpandMore,
+  MdExtension,
   MdLayers,
   MdLightbulb,
+  MdManageSearch,
   MdOutlineCode,
   MdPhoneIphone,
+  MdQuestionAnswer,
   MdScience,
   MdSpeed,
 } from "react-icons/md";
+import { FaShopify } from "react-icons/fa";
 import { ServiceIconKey, ServiceInfo } from "@/types/content";
 import { openChat } from "../display/ChatIcon";
 
-// Full class strings (not interpolated) so Tailwind can see them at build time.
-const ACCENTS: Record<
-  ServiceIconKey,
-  { icon: ReactNode; tile: string; glow: string; check: string; chip: string }
-> = {
-  web: {
-    icon: <MdOutlineCode />,
-    tile: "from-cyan-500 to-blue-500",
-    glow: "6,182,212",
-    check: "text-cyan-500",
-    chip: "bg-cyan-500/10 text-cyan-700 dark:text-cyan-300",
-  },
-  ai: {
-    icon: <MdAutoAwesome />,
-    tile: "from-violet-500 to-fuchsia-500",
-    glow: "168,85,247",
-    check: "text-violet-500",
-    chip: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  },
-  saas: {
-    icon: <MdLayers />,
-    tile: "from-emerald-500 to-teal-500",
-    glow: "16,185,129",
-    check: "text-emerald-500",
-    chip: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-  },
-  mobile: {
-    icon: <MdPhoneIphone />,
-    tile: "from-sky-500 to-indigo-500",
-    glow: "59,130,246",
-    check: "text-sky-500",
-    chip: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  },
-  api: {
-    icon: <MdDns />,
-    tile: "from-amber-500 to-orange-500",
-    glow: "245,158,11",
-    check: "text-amber-500",
-    chip: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  },
-  design: {
-    icon: <MdDesignServices />,
-    tile: "from-pink-500 to-rose-500",
-    glow: "244,63,94",
-    check: "text-rose-500",
-    chip: "bg-rose-500/10 text-rose-700 dark:text-rose-300",
-  },
-  ab: {
-    icon: <MdScience />,
-    tile: "from-lime-500 to-green-500",
-    glow: "132,204,22",
-    check: "text-lime-500",
-    chip: "bg-lime-500/10 text-lime-700 dark:text-lime-300",
-  },
-  performance: {
-    icon: <MdSpeed />,
-    tile: "from-yellow-400 to-orange-500",
-    glow: "250,204,21",
-    check: "text-yellow-500",
-    chip: "bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
-  },
-  consulting: {
-    icon: <MdLightbulb />,
-    tile: "from-slate-400 to-cyan-500",
-    glow: "100,116,139",
-    check: "text-slate-500",
-    chip: "bg-slate-500/10 text-slate-700 dark:text-slate-300",
-  },
+// One accent (teal) for every service; the icon tells them apart.
+const ACCENT = {
+  tile: "from-cyan-500 to-teal-500",
+  glow: "20,184,166",
+  check: "text-teal-500",
+  chip: "bg-cyan-500/10 text-cyan-800 dark:text-cyan-300",
+};
+
+const ICONS: Record<ServiceIconKey, ReactNode> = {
+  web: <MdOutlineCode />,
+  ai: <MdAutoAwesome />,
+  saas: <MdLayers />,
+  mobile: <MdPhoneIphone />,
+  api: <MdDns />,
+  design: <MdDesignServices />,
+  ab: <MdScience />,
+  performance: <MdSpeed />,
+  seo: <MdManageSearch />,
+  geo: <MdQuestionAnswer />,
+  extension: <MdExtension />,
+  shopify: <FaShopify />,
+  consulting: <MdLightbulb />,
 };
 
 const PROCESS = [
@@ -108,7 +66,7 @@ function ServiceCard({
   open: boolean;
   onToggle: () => void;
 }) {
-  const accent = ACCENTS[service.iconKey];
+  const accent = { ...ACCENT, icon: ICONS[service.iconKey] ?? <MdOutlineCode /> };
   const reduce = useReducedMotion();
   const panelId = `service-details-${service.id}`;
 
@@ -122,7 +80,7 @@ function ServiceCard({
     <motion.article
       initial={reduce ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, margin: "0px 0px 20% 0px" }}
       transition={{ type: "spring", stiffness: 240, damping: 24, delay: (index % 3) * 0.08 }}
       whileHover={reduce ? undefined : { y: -6 }}
       onPointerMove={onMove}
@@ -267,7 +225,7 @@ export default function ServicesSection({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, margin: "0px 0px 20% 0px" }}
         transition={{ duration: 0.5 }}
         className="text-center"
       >
@@ -280,13 +238,13 @@ export default function ServicesSection({
           className="mt-4 font-poppins text-3xl font-bold text-gray-900 dark:text-white md:text-4xl lg:text-5xl"
         >
           What I can{" "}
-          <span className="bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-500 to-teal-400 bg-clip-text text-transparent">
             build for you
           </span>
         </Title>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-600 dark:text-gray-400 md:text-base">
-          From a first idea to a production launch: web apps, AI features, mobile
-          apps and the backend that powers them.
+          From a first idea to a production launch: AI features, web and mobile
+          apps, browser extensions, and the SEO and GEO that help people find them.
         </p>
       </motion.div>
 
@@ -329,7 +287,7 @@ export default function ServicesSection({
                 key={step.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "0px 0px 20% 0px" }}
                 transition={{ delay: i * 0.1, duration: 0.45 }}
                 className="relative rounded-2xl border border-black/10 bg-white/70 p-5 backdrop-blur dark:border-white/10 dark:bg-white/[0.04]"
               >
@@ -350,9 +308,9 @@ export default function ServicesSection({
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "0px 0px 20% 0px" }}
           transition={{ duration: 0.5 }}
-          className="relative mt-16 overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-emerald-500/15 p-8 text-center md:p-12"
+          className="relative mt-16 overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-teal-500/15 p-8 text-center md:p-12"
         >
           <h2 className="font-poppins text-2xl font-bold text-gray-900 dark:text-white md:text-4xl">
             Have a project in mind?

@@ -92,7 +92,7 @@ export default function ChatIcon() {
               type="button"
               aria-label="Open AI chat"
               onClick={toggleModal}
-              className="group relative flex h-14 items-center overflow-hidden rounded-full bg-gradient-to-br from-cyan-600 via-teal-500 to-emerald-500 text-white shadow-xl shadow-cyan-500/40 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300/60"
+              className="group relative flex h-14 items-center overflow-hidden rounded-full bg-gradient-to-br from-cyan-600 via-teal-500 to-teal-500 text-white shadow-xl shadow-cyan-500/40 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-cyan-300/60"
             >
               {/* soft pulsing ring */}
               {!reduce && (

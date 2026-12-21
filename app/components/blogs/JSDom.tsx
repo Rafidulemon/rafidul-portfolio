@@ -5,9 +5,9 @@ import React from "react";
 const JS_DOM_Blog = () => {
   return (
     <div className="text-gray-800 dark:text-gray-300 max-w-4xl mx-auto p-4 md:p-8 leading-relaxed">
-      <h1 className="text-3xl font-bold mb-4">
+      <p className="text-xl font-semibold mb-4 md:text-2xl">
         JavaScript DOM (Document Object Model) Explained: A Beginner-Friendly Guide
-      </h1>
+      </p>
 
       <p className="mb-4">
         The DOM (Document Object Model) is one of the most important topics in web development.

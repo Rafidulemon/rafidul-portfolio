@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/site";
 import ServicesSection from "../components/services/ServicesSection";
 import { getContent } from "../lib/content/store";
 
-export const metadata: Metadata = {
-  title: "Services | Md. Rafidul Islam",
+export const metadata: Metadata = pageMetadata({
+  title: "Services",
+  path: "/services",
   description:
-    "Web development, AI integration, SaaS products, mobile apps, APIs, UI/UX design, A/B testing, performance and consulting by Md. Rafidul Islam.",
-};
+    "AI integration, web and SaaS development, Shopify themes, mobile apps, Chrome extensions, APIs, SEO and GEO by Md. Rafidul Islam.",
+});
 
 const ServicesPage = async () => {
   const services = await getContent("services");

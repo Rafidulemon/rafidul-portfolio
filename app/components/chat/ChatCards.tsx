@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { MdArrowForward, MdLockOutline, MdWorkOutline } from "react-icons/md";
 import projects from "../../data/projects.json";
 import blogs from "../../data/blogs.json";
 
 export type CardRef =
   | { type: "project"; id: string }
   | { type: "blog"; id: string }
-  | { type: "contact" };
+  | { type: "contact" }
+  | { type: "hire" };
 
-const MARKER = /\[\[(project|blog|contact)(?::([^\]\s]+))?\]\]/g;
+const MARKER = /\[\[(project|blog|contact|hire)(?::([^\]\s]+))?\]\]/g;
 
 /** Splits a streamed reply into visible text and the cards the model asked for. */
 export function parseReply(raw: string): { text: string; cards: CardRef[] } {
@@ -19,14 +21,19 @@ export function parseReply(raw: string): { text: string; cards: CardRef[] } {
     const key = `${type}:${id ?? ""}`;
     if (!seen[key]) {
       seen[key] = true;
-      if (type === "contact") cards.push({ type: "contact" });
+      if (type === "contact" || type === "hire") cards.push({ type });
       else if (id) cards.push({ type: type as "project" | "blog", id });
     }
     return "";
   });
+  // The hiring interview is the more specific next step; don't show both.
+  const hire = cards.some((c) => c.type === "hire");
+  const ordered = hire
+    ? [{ type: "hire" as const }, ...cards.filter((c) => c.type !== "hire" && c.type !== "contact")]
+    : cards;
   // Hide a marker that is still being streamed, e.g. "[[proj".
   const text = withoutComplete.replace(/\[\[[^\]]*$/, "").trim();
-  return { text, cards };
+  return { text, cards: ordered };
 }
 
 const cardBase =
@@ -37,6 +44,24 @@ export default function ChatCards({ cards }: { cards: CardRef[] }) {
   return (
     <div className="mt-2 flex flex-col gap-2">
       {cards.slice(0, 4).map((card, index) => {
+        if (card.type === "hire") {
+          return (
+            <Link
+              key={index}
+              href="/hire?from=chat"
+              className="group flex items-center gap-3 rounded-2xl bg-gradient-to-r from-cyan-600 to-teal-500 p-3 text-white shadow-lg shadow-cyan-500/25 transition hover:shadow-xl"
+            >
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xl" aria-hidden>
+                <MdWorkOutline />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-semibold">Interview me now</span>
+                <span className="block text-xs text-white/85">Ask your own questions, then send me the transcript.</span>
+              </span>
+              <MdArrowForward aria-hidden className="shrink-0 text-lg transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          );
+        }
         if (card.type === "contact") {
           return (
             <Link
@@ -80,13 +105,18 @@ export default function ChatCards({ cards }: { cards: CardRef[] }) {
                   {project.live_link ? "Live demo" : "View on GitHub"}
                 </a>
               )}
+              {!href && "access_note" in project && project.access_note && (
+                <div className="mt-2 flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
+                  <MdLockOutline aria-hidden /> {project.access_note}
+                </div>
+              )}
             </div>
           );
         }
         const blog = blogs.find((b) => String(b.id) === card.id);
         if (!blog) return null;
         return (
-          <Link key={index} href={`/blogs/${blog.id}`} className={cardBase}>
+          <Link key={index} href={`/blogs/${blog.slug}`} className={cardBase}>
             <div className="text-[11px] uppercase tracking-wide text-gray-500">
               Blog · {blog.date}
             </div>

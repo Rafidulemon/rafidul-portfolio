@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { openStream, hasLlm, LlmMessage } from "@/app/lib/ai/llm";
 import { getKnowledge, retrieve } from "@/app/lib/ai/knowledge";
 import { dailyBudgetOk, getClientIp, rateLimit } from "@/app/lib/ai/ratelimit";
+import { HIRE_MARKER, detectHiringIntent } from "@/app/lib/hiring";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
@@ -29,7 +30,13 @@ RULES
 - To show a visual card, put a marker on its own line at the end of your reply. Only use ids that appear in the context:
   [[project:ID]]  for a project (max 2)
   [[blog:ID]]     for a blog post (max 2)
-  [[contact]]     when the visitor wants to hire, book a call, or get in touch
+  [[hire]]        when the visitor wants to hire me or work with me (see HIRING)
+  [[contact]]     when the visitor wants to get in touch for anything else, or book a call
+
+HIRING
+- Decide from the whole conversation whether the visitor is trying to hire me: a recruiter or hiring manager with a role, a founder or client with a project to build, someone asking about my availability, rates, salary expectations, notice period or an interview, or asking "can you build X for us". General curiosity about my skills or projects is NOT hiring intent.
+- When it is, answer their question briefly, then invite them to interview me on my interview page: they can ask their own interview questions, get answers from my real work, and send me the transcript so I reply within 24 hours. End with [[hire]].
+- Never quote rates, salaries or start dates yourself; they can share those in the role details after the interview.
 `;
 
 export async function POST(req: Request) {
@@ -106,6 +113,9 @@ export async function POST(req: Request) {
   const line = (obj: unknown) => encoder.encode(JSON.stringify(obj) + "\n");
   let sentFirst = false;
   let closed = false;
+  // Safety net: if the visitor is clearly hiring but the model forgot the card, add it.
+  const hiring = detectHiringIntent(last.content);
+  let reply = "";
 
   const stream = new ReadableStream<Uint8Array>({
     cancel() {
@@ -116,13 +126,19 @@ export async function POST(req: Request) {
       try {
         if (!sentFirst) {
           sentFirst = true;
+          reply += opened.first;
           controller.enqueue(line({ d: opened.first }));
           return;
         }
         const chunk = await opened.next();
         if (closed) return;
-        if (chunk === null) controller.close();
-        else controller.enqueue(line({ d: chunk }));
+        if (chunk === null) {
+          if (hiring && !reply.includes(HIRE_MARKER)) controller.enqueue(line({ d: `\n\n${HIRE_MARKER}` }));
+          controller.close();
+        } else {
+          reply += chunk;
+          controller.enqueue(line({ d: chunk }));
+        }
       } catch (error) {
         if (closed) return;
         console.error("[ai] stream interrupted:", error);

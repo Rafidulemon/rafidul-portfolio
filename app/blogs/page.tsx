@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/app/lib/site";
 import BlogsList from "../components/blogs/BlogsList";
 import { getPublicBlogs } from "../lib/blog/store";
 
-export const metadata: Metadata = {
-  title: "Blogs | Md. Rafidul Islam",
+const base = pageMetadata({
+  title: "Blog",
+  path: "/blogs",
   description:
-    "Articles on Next.js, AI, web development and software engineering by Md. Rafidul Islam.",
+    "Hands-on articles by Md. Rafidul Islam on Next.js, TypeScript, tRPC, AI developer tools like MCP and Codex, and building modern web products.",
+});
+
+export const metadata: Metadata = {
+  ...base,
+  alternates: {
+    ...base.alternates,
+    types: { "application/rss+xml": [{ url: "/blogs/rss.xml", title: "Md. Rafidul Islam – Blog" }] },
+  },
 };
 
 const BlogsPage = async () => {

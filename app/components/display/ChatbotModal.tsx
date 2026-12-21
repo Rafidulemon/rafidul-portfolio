@@ -3,7 +3,7 @@
 import { FaTimes, FaRegTrashAlt } from "react-icons/fa";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { MdArrowOutward, MdAutoAwesome } from "react-icons/md";
+import { MdArrowOutward, MdAutoAwesome, MdCloseFullscreen } from "react-icons/md";
 import SmartImage from "@/app/components/display/SmartImage";
 import Link from "next/link";
 import { IoMdSend } from "react-icons/io";
@@ -15,6 +15,19 @@ import {
 } from "react-icons/bs";
 import Markdown from "../chat/Markdown";
 import ChatCards, { parseReply } from "../chat/ChatCards";
+import { useFloatingPanel, type ResizeDir } from "./useFloatingPanel";
+
+// Invisible grips on every edge and corner of the desktop panel.
+const RESIZE_HANDLES: { dir: ResizeDir; cls: string }[] = [
+  { dir: "n", cls: "left-5 right-5 top-0 h-2 cursor-ns-resize" },
+  { dir: "s", cls: "bottom-0 left-5 right-5 h-2 cursor-ns-resize" },
+  { dir: "e", cls: "bottom-5 right-0 top-5 w-2 cursor-ew-resize" },
+  { dir: "w", cls: "bottom-5 left-0 top-5 w-2 cursor-ew-resize" },
+  { dir: "nw", cls: "left-0 top-0 h-5 w-5 cursor-nwse-resize" },
+  { dir: "ne", cls: "right-0 top-0 h-5 w-5 cursor-nesw-resize" },
+  { dir: "sw", cls: "bottom-0 left-0 h-5 w-5 cursor-nesw-resize" },
+  { dir: "se", cls: "bottom-0 right-0 h-5 w-5 cursor-nwse-resize" },
+];
 
 type SpeechRecognitionWindow = Window &
   typeof globalThis & {
@@ -31,12 +44,12 @@ const faq = [
   {
     question: "What services do you offer?",
     answer:
-      "I build full-stack products with Next.js, TypeScript, tRPC, Prisma, and Tailwind CSS—covering everything from UI/UX to production deployment.",
+      "AI features and chatbots, web apps and SaaS products, Shopify themes, mobile apps, Chrome extensions and APIs, plus SEO and GEO so you show up on Google and in AI answers. I build with Next.js, TypeScript and React Native, from UI/UX to production.\n\nSee them all on the [services page](/services).",
   },
   {
     question: "Can I hire you for contract work?",
     answer:
-      "Yes! I take on freelance and contract engagements. Share your timeline and scope via the contact page or here in chat.\n\n[[contact]]",
+      "Yes! I take on full-time, contract and freelance work. The quickest way to start is to interview me: ask your own questions, get answers from my real work, then send me the transcript and I'll reply within 24 hours.\n\n[[hire]]",
   },
   {
     question: "Which recent projects are you proud of?",
@@ -71,8 +84,14 @@ const ChatbotModal = ({
   const [inputValue, setInputValue] = useState("");
   const [isStreaming, setIsStreaming] = useState(false);
   const [storageLoaded, setStorageLoaded] = useState(false);
+  // Deleting the conversation: ask first, then offer a short undo.
+  const [confirmClear, setConfirmClear] = useState(false);
+  const [undoMessages, setUndoMessages] = useState<ChatMessage[] | null>(null);
+  const undoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const chatContainerRef = useRef<HTMLDivElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
+  // Desktop: drag by the header, resize from any edge; remembered between visits.
+  const panel = useFloatingPanel(modalRef);
   const messagesRef = useRef<ChatMessage[]>([]);
   const abortRef = useRef<AbortController | null>(null);
   const [speechRecognitionSupported, setSpeechRecognitionSupported] =
@@ -230,15 +249,27 @@ const ChatbotModal = ({
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
+      if (event.key !== "Escape") return;
+      // Esc backs out of the delete confirmation before it closes the chat.
+      if (confirmClear) setConfirmClear(false);
+      else onClose();
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, confirmClear]);
+
+  // Closing the panel drops a pending confirmation or undo.
+  useEffect(() => {
+    if (isOpen) return;
+    setConfirmClear(false);
+    setUndoMessages(null);
+  }, [isOpen]);
+
+  useEffect(() => () => {
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+  }, []);
 
   useEffect(() => {
     if (!isVoiceEnabled && typeof window !== "undefined" && window.speechSynthesis) {
@@ -259,6 +290,8 @@ const ChatbotModal = ({
     if (!textToSend || isStreaming) return;
 
     stopSpeaking();
+    setUndoMessages(null); // a new conversation has started; Undo would overwrite it
+    setConfirmClear(false);
 
     const shouldSpeakResponse =
       isVoiceEnabled || shouldSpeakNextReplyRef.current;
@@ -380,6 +413,22 @@ const ChatbotModal = ({
     }
   };
 
+  /** Deletes the conversation (here and in this browser's storage), keeping a copy for Undo. */
+  const deleteConversation = () => {
+    const previous = messages.filter((m) => m.text.trim());
+    handleClear();
+    setConfirmClear(false);
+    setUndoMessages(previous);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+    undoTimer.current = setTimeout(() => setUndoMessages(null), 6000);
+  };
+
+  const undoDelete = () => {
+    if (undoMessages) setMessages(undoMessages); // the save effect writes it back to storage
+    setUndoMessages(null);
+    if (undoTimer.current) clearTimeout(undoTimer.current);
+  };
+
   const handleMicrophoneToggle = () => {
     if (!speechRecognitionSupported || !recognitionRef.current) return;
 
@@ -412,6 +461,7 @@ const ChatbotModal = ({
   };
 
   const handleFaqClick = (question: string, answer: string) => {
+    setUndoMessages(null);
     setMessages((prev) => [
       ...prev,
       { sender: "user", text: question },
@@ -451,21 +501,32 @@ const ChatbotModal = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 320, damping: 30 }}
-            style={{ transformOrigin: "bottom right" }}
-            className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-white/95 outline-none backdrop-blur-xl dark:bg-[#0a1020]/95 min-[768px]:inset-auto min-[768px]:bottom-6 min-[768px]:right-6 min-[768px]:h-[min(680px,calc(100vh-3rem))] min-[768px]:w-[420px] min-[768px]:rounded-3xl min-[768px]:border min-[768px]:border-black/10 min-[768px]:shadow-2xl min-[768px]:shadow-cyan-900/30 dark:min-[768px]:border-white/10"
+            style={{ transformOrigin: "bottom right", ...panel.style }}
+            className={`fixed inset-0 z-50 flex flex-col overflow-hidden bg-white/95 outline-none backdrop-blur-xl ${
+              panel.active ? "ring-2 ring-cyan-500/50" : ""
+            } dark:bg-[#0a1020]/95 min-[768px]:inset-auto min-[768px]:bottom-6 min-[768px]:right-6 min-[768px]:h-[min(680px,calc(100vh-3rem))] min-[768px]:w-[420px] min-[768px]:rounded-3xl min-[768px]:border min-[768px]:border-black/10 min-[768px]:shadow-2xl min-[768px]:shadow-cyan-900/30 dark:min-[768px]:border-white/10`}
           >
-            {/* Header */}
-            <div className="relative flex items-center gap-3 border-b border-black/5 px-4 py-3 dark:border-white/10">
+            {/* Header (also the drag handle on desktop; double-click to reset) */}
+            <div
+              onPointerDown={(e) => panel.begin(e, "move")}
+              onDoubleClick={(e) => {
+                if (!(e.target as HTMLElement).closest("button, a")) panel.reset();
+              }}
+              title={panel.desktop ? "Drag to move · double-click to reset" : undefined}
+              className={`relative flex items-center gap-3 border-b border-black/5 px-4 py-3 dark:border-white/10 min-[768px]:touch-none min-[768px]:select-none ${
+                panel.active === "move" ? "min-[768px]:cursor-grabbing" : "min-[768px]:cursor-grab"
+              }`}
+            >
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/15 via-teal-500/10 to-emerald-500/15"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-500/15 via-teal-500/10 to-teal-500/15"
               />
               <Link href="/" onClick={onClose} aria-label="Home" className="relative shrink-0">
-                <span className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-emerald-400" />
+                <span className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-cyan-400 to-teal-400" />
                 <span className="relative block h-11 w-11 overflow-hidden rounded-full border-2 border-white bg-slate-900 dark:border-[#0a1020]">
                   <SmartImage src="portfolio/images/chat.png" alt="" width={88} height={88} className="h-full w-full object-cover" />
                 </span>
-                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500 dark:border-[#0a1020]" />
+                <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-teal-500 dark:border-[#0a1020]" />
               </Link>
               <div className="relative min-w-0 flex-1">
                 <h3 className="flex items-center gap-1.5 font-poppins text-base font-semibold leading-tight text-gray-900 dark:text-white">
@@ -477,8 +538,26 @@ const ChatbotModal = ({
               </div>
               <div className="relative flex items-center gap-1">
                 {hasStartedChatting && (
-                  <button onClick={handleClear} aria-label="Clear chat" title="Clear chat" className={iconBtn}>
-                    <FaRegTrashAlt size={15} />
+                  <button
+                    type="button"
+                    onClick={() => setConfirmClear(true)}
+                    aria-expanded={confirmClear}
+                    aria-controls="chat-clear-confirm"
+                    title="Delete this conversation"
+                    className="flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-gray-600 transition hover:bg-red-500/10 hover:text-red-600 dark:text-gray-300 dark:hover:text-red-400"
+                  >
+                    <FaRegTrashAlt size={13} /> Clear
+                  </button>
+                )}
+                {panel.moved && (
+                  <button
+                    type="button"
+                    onClick={panel.reset}
+                    aria-label="Reset chat size and position"
+                    title="Reset size and position"
+                    className={iconBtn}
+                  >
+                    <MdCloseFullscreen size={17} />
                   </button>
                 )}
                 <button onClick={onClose} aria-label="Close chat" title="Close (Esc)" className={iconBtn}>
@@ -486,6 +565,48 @@ const ChatbotModal = ({
                 </button>
               </div>
             </div>
+
+            {/* Delete confirmation */}
+            <AnimatePresence initial={false}>
+              {confirmClear && (
+                <motion.div
+                  key="confirm"
+                  id="chat-clear-confirm"
+                  role="alertdialog"
+                  aria-label="Delete conversation"
+                  aria-describedby="chat-clear-text"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden border-b border-red-500/20 bg-red-500/[0.06]"
+                >
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
+                    <p id="chat-clear-text" className="min-w-0 flex-1 text-sm text-gray-800 dark:text-gray-200">
+                      <span className="font-semibold">Delete this conversation?</span>{" "}
+                      <span className="text-gray-600 dark:text-gray-400">It&apos;s only saved in this browser.</span>
+                    </p>
+                    <div className="flex gap-2">
+                      <button
+                        type="button"
+                        autoFocus
+                        onClick={() => setConfirmClear(false)}
+                        className="rounded-full border border-black/10 px-3 py-1.5 text-xs font-medium text-gray-700 transition hover:bg-black/5 dark:border-white/15 dark:text-gray-200 dark:hover:bg-white/10"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={deleteConversation}
+                        className="flex items-center gap-1.5 rounded-full bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700"
+                      >
+                        <FaRegTrashAlt size={11} /> Delete
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Chat area */}
             <div ref={chatContainerRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4 scrollbar-hidden">
@@ -498,7 +619,7 @@ const ChatbotModal = ({
                 >
                   <motion.div
                     variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }}
-                    className="rounded-2xl rounded-tl-md border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-emerald-500/10 p-4"
+                    className="rounded-2xl rounded-tl-md border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-teal-500/10 p-4"
                   >
                     <p className="font-poppins text-lg font-semibold text-gray-900 dark:text-white">Hi, I&apos;m Rafid&apos;s AI 👋</p>
                     <p className="mt-1 text-sm text-gray-700 dark:text-gray-300">
@@ -577,6 +698,29 @@ const ChatbotModal = ({
               })}
             </div>
 
+            {/* Undo after deleting */}
+            <AnimatePresence>
+              {undoMessages && undoMessages.length > 0 && (
+                <motion.div
+                  key="undo"
+                  role="status"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  className="mx-4 mb-2 flex items-center justify-between gap-3 rounded-2xl bg-gray-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-white dark:text-gray-900"
+                >
+                  <span>Conversation deleted</span>
+                  <button
+                    type="button"
+                    onClick={undoDelete}
+                    className="rounded-full px-2 py-0.5 font-semibold text-cyan-300 transition hover:bg-white/10 dark:text-cyan-700 dark:hover:bg-black/5"
+                  >
+                    Undo
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
             {/* Composer */}
             <div className="border-t border-black/5 px-4 pb-3 pt-3 dark:border-white/10">
               <div className="flex items-center gap-1 rounded-full border border-black/10 bg-white py-1 pl-4 pr-1.5 shadow-sm transition focus-within:border-cyan-500 focus-within:ring-4 focus-within:ring-cyan-500/15 dark:border-white/15 dark:bg-black/40">
@@ -642,6 +786,28 @@ const ChatbotModal = ({
                 AI answers from my portfolio and can make mistakes. Verify important details.
               </p>
             </div>
+
+            {panel.desktop && (
+              <>
+                {RESIZE_HANDLES.map(({ dir, cls }) => (
+                  <div
+                    key={dir}
+                    aria-hidden
+                    onPointerDown={(e) => panel.begin(e, dir)}
+                    onDoubleClick={panel.reset}
+                    className={`absolute z-20 touch-none ${cls}`}
+                  />
+                ))}
+                {/* Visible grip in the corner people expect */}
+                <svg
+                  aria-hidden
+                  viewBox="0 0 10 10"
+                  className="pointer-events-none absolute bottom-1.5 right-1.5 z-10 h-2.5 w-2.5 text-gray-400/70 dark:text-gray-500/70"
+                >
+                  <path d="M9 1 1 9M9 5 5 9" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                </svg>
+              </>
+            )}
           </motion.div>
         </>
       )}

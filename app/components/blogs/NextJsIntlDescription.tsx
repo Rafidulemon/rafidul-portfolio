@@ -242,6 +242,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Install next-intl"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -281,7 +282,7 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col gap-2 mb-4">
-        <Text text="File Structure" isBold isPoppins className="text-lg mb-2" />
+        <Text as="h2" text="File Structure" isBold isPoppins className="text-lg mb-2" />
         <Text
           text="You need to follow the following file structure:"
           isPoppins
@@ -306,6 +307,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Let’s get started!"
+          as="h2"
           isBold
           isPoppins
           className="text-xl mb-4"
@@ -354,6 +356,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Set up next.config.mjs"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -386,6 +389,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Set up i18n.ts file"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -416,6 +420,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Set up middleware file"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -471,6 +476,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Set up navigation file"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -503,6 +509,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Update the root layout"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"
@@ -530,6 +537,7 @@ export default function Home() {
       <div className="flex flex-col gap-2 mb-4">
         <Text
           text="Test the language switch"
+          as="h2"
           isBold
           isPoppins
           className="text-lg mb-2"

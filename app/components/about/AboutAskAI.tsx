@@ -17,10 +17,10 @@ export default function AboutAskAI({ firstName }: { firstName: string }) {
     <motion.section
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: true, margin: "0px 0px 20% 0px" }}
       transition={{ duration: 0.55 }}
       aria-labelledby="ask-about-heading"
-      className="relative mx-auto my-20 w-full max-w-6xl overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-emerald-500/15 p-8 text-center md:p-12"
+      className="relative mx-auto my-20 w-full max-w-6xl overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/15 via-teal-500/10 to-teal-500/15 p-8 text-center md:p-12"
     >
       <div aria-hidden className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-cyan-400/20 blur-3xl" />
       <div className="relative">

@@ -72,7 +72,7 @@ With years of experience working in both startup and enterprise environments, he
 - Volunteer for BRAC University Convocation 2017 and “AABracU Gala 2016”
 
 🔗 Online Profiles:
-- Portfolio: [https://rafidul-portfolio.vercel.app](https://rafidul-portfolio.vercel.app)
+- Portfolio: [https://rafidulemon.vercel.app](https://rafidulemon.vercel.app)
 - GitHub: [https://github.com/Rafidulemon](https://github.com/Rafidulemon)
 - LinkedIn: [https://www.linkedin.com/in/md-rafidul-islam-8b013118b/](https://www.linkedin.com/in/md-rafidul-islam-8b013118b/)
 - Facebook: [https://www.facebook.com/rafidul.emon.50](https://www.facebook.com/rafidul.emon.50)

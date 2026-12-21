@@ -1,24 +1,7 @@
 import React from 'react';
-import { MdContentCopy } from 'react-icons/md';
+// The shared CodeBlock is a client component, so its copy button doesn't break server rendering.
+import CodeBlock from '@/app/components/CodeBlock';
 
-const handleCopy = (text: string) => {
-  navigator.clipboard.writeText(text);
-};
-
-const CodeBlock: React.FC<{ code: string }> = ({ code }) => (
-  <div className="relative bg-gray-800 text-white p-2 md:p-4 rounded-md">
-    <pre className="whitespace-pre-wrap font-mono text-sm md:text-[14px]">
-      {code}
-    </pre>
-    <button
-      className="absolute top-2 right-2 text-gray-300 hover:text-white"
-      onClick={() => handleCopy(code)}
-      aria-label="Copy command"
-    >
-      <MdContentCopy size={20} />
-    </button>
-  </div>
-);
 
 const ClaudeAiBlogDescription = () => {
   return (
